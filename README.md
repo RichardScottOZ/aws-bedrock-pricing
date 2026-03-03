@@ -11,7 +11,7 @@ No AWS credentials are required — pricing data is fetched from the
 [AWS public bulk pricing endpoint](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json).
 
 <!-- PRICING_TABLE_START -->
-<!-- Last updated: 2026-03-03 18:26 UTC | Region: us-east-1 -->
+<!-- Last updated: 2026-03-03 18:26 UTC | Regions: us-east-1 -->
 
 ## AWS Bedrock On-Demand Token Pricing
 
@@ -19,6 +19,22 @@ No AWS credentials are required — pricing data is fetched from the
 
 | Provider | Model | Input ($/1M tokens) | Output ($/1M tokens) |
 |----------|-------|--------------------:|---------------------:|
+| Amazon | Nova 2.0 Lite | $0.5775 | $2.7500 |
+| Amazon | Nova 2.0 Omni | $0.6000 | $22.0000 |
+| Amazon | Nova 2.0 Pro | $0.6875 | $19.2500 |
+| Amazon | Nova Lite | $0.0600 | $0.2400 |
+| Amazon | Nova Micro | $0.0350 | $0.1400 |
+| Amazon | Nova Premier | $4.3750 | $12.5000 |
+| Amazon | Nova Pro | $0.8000 | $5.6000 |
+| Amazon | Nova Pro Latency Optimized | $1.0000 | $4.0000 |
+| Amazon | Nova Sonic | $3.4000 | $0.2400 |
+| Amazon | Nova Sonic 2.0 | $3.0000 | $2.7500 |
+| Amazon | Titan Embeddings G1 Image | $0.8000 | — |
+| Amazon | Titan Embeddings G1 Text | $0.1000 | — |
+| Amazon | Titan Text G1 Express | $0.2000 | $0.6000 |
+| Amazon | Titan Text G1 Lite | $0.1500 | $0.2000 |
+| Amazon | Titan Text G1 Premier | $0.5000 | $1.5000 |
+| Amazon | TitanEmbeddingsV2-Text-input | $0.0200 | — |
 | Anthropic | Claude 2.0 | $8.0000 | — |
 | Anthropic | Claude 2.1 | $8.0000 | — |
 | Anthropic | Claude 3 Haiku | $0.2500 | — |
@@ -70,22 +86,6 @@ No AWS credentials are required — pricing data is fetched from the
 | Qwen | Qwen3 Coder Next | $0.8750 | $1.2000 |
 | Qwen | Qwen3 Next 80B A3B | $0.2600 | $2.1000 |
 | Qwen | Qwen3 VL 235B A22B | $0.2600 | $4.6600 |
-| Unknown | Nova 2.0 Lite | $0.5775 | $2.7500 |
-| Unknown | Nova 2.0 Omni | $0.6000 | $22.0000 |
-| Unknown | Nova 2.0 Pro | $0.6875 | $19.2500 |
-| Unknown | Nova Lite | $0.0600 | $0.2400 |
-| Unknown | Nova Micro | $0.0350 | $0.1400 |
-| Unknown | Nova Premier | $4.3750 | $12.5000 |
-| Unknown | Nova Pro | $0.8000 | $5.6000 |
-| Unknown | Nova Pro Latency Optimized | $1.0000 | $4.0000 |
-| Unknown | Nova Sonic | $3.4000 | $0.2400 |
-| Unknown | Nova Sonic 2.0 | $3.0000 | $2.7500 |
-| Unknown | Titan Embeddings G1 Image | $0.8000 | — |
-| Unknown | Titan Embeddings G1 Text | $0.1000 | — |
-| Unknown | Titan Text G1 Express | $0.2000 | $0.6000 |
-| Unknown | Titan Text G1 Lite | $0.1500 | $0.2000 |
-| Unknown | Titan Text G1 Premier | $0.5000 | $1.5000 |
-| Unknown | TitanEmbeddingsV2-Text-input | $0.0200 | — |
 | Z AI | GLM 4.7 | $1.0500 | $1.1000 |
 | Z AI | GLM 4.7 Flash | $0.1225 | $0.4000 |
 
