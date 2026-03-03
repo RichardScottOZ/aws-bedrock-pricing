@@ -81,12 +81,24 @@ def parse_token_prices(items: list[dict]) -> list[dict]:
         feature = attrs.get("feature", "")
 
         # Keep only on-demand inference entries
-        if "on-demand" not in feature.lower() and "on demand" not in feature.lower():
+        inference_type = attrs.get("inferenceType", "")
+        is_on_demand = (
+            "on-demand" in feature.lower()
+            or "on demand" in feature.lower()
+            or "on-demand" in inference_type.lower()
+            or "on demand" in inference_type.lower()
+        )
+        if not is_on_demand:
             continue
 
-        model = attrs.get("model") or attrs.get("titanModel") or "Unknown"
+        model = (
+            attrs.get("model")
+            or attrs.get("modelId")
+            or attrs.get("modelName")
+            or attrs.get("titanModel")
+            or "Unknown"
+        )
         provider = attrs.get("provider", "Unknown")
-        inference_type = attrs.get("inferenceType", "")
 
         # Skip cache read/write entries – they use a different pricing unit
         if "cache" in inference_type.lower():
@@ -137,20 +149,18 @@ def build_table(rows: list[dict]) -> str:
     sorted_keys = sorted(agg.keys(), key=sort_key)
 
     lines = [
-        "| Provider | Model | Input ($/1K tokens) | Output ($/1K tokens) | Input ($/1M tokens) | Output ($/1M tokens) |",
-        "|----------|-------|--------------------:|---------------------:|--------------------:|---------------------:|",
+        "| Provider | Model | Input ($/1M tokens) | Output ($/1M tokens) |",
+        "|----------|-------|--------------------:|---------------------:|",
     ]
     for provider, model in sorted_keys:
         prices = agg[(provider, model)]
         inp_1k = prices.get("input")
         out_1k = prices.get("output")
 
-        inp_1k_str = f"${inp_1k:.6f}" if inp_1k is not None else "—"
-        out_1k_str = f"${out_1k:.6f}" if out_1k is not None else "—"
         inp_1m_str = f"${inp_1k * 1000:.4f}" if inp_1k is not None else "—"
         out_1m_str = f"${out_1k * 1000:.4f}" if out_1k is not None else "—"
 
-        lines.append(f"| {provider} | {model} | {inp_1k_str} | {out_1k_str} | {inp_1m_str} | {out_1m_str} |")
+        lines.append(f"| {provider} | {model} | {inp_1m_str} | {out_1m_str} |")
 
     return "\n".join(lines) + "\n"
 
