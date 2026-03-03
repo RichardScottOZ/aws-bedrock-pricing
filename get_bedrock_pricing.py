@@ -112,6 +112,14 @@ def _price_unit_to_per_1k_multiplier(unit: str) -> float | None:
     return 1_000 / amount
 
 
+def _infer_provider(model_name: str) -> str:
+    """Return a provider name inferred from the model name when not listed explicitly."""
+    name = model_name.lower()
+    if "nova" in name or "titan" in name:
+        return "Amazon"
+    return "Unknown"
+
+
 def parse_token_prices(items: list[dict]) -> list[dict]:
     """Extract per-model input/output token prices from raw price items."""
     rows: list[dict] = []
@@ -138,7 +146,7 @@ def parse_token_prices(items: list[dict]) -> list[dict]:
             or attrs.get("titanModel")
             or "Unknown"
         )
-        provider = attrs.get("provider", "Unknown")
+        provider = attrs.get("provider") or _infer_provider(model)
 
         # Skip cache read/write entries – they use a different pricing unit
         if "cache" in inference_type.lower():

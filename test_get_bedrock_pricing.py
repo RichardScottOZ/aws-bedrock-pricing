@@ -1,6 +1,6 @@
 import unittest
 
-from get_bedrock_pricing import _price_unit_to_per_1k_multiplier, build_table, parse_token_prices
+from get_bedrock_pricing import _infer_provider, _price_unit_to_per_1k_multiplier, build_table, parse_token_prices
 
 
 class PricingParserTests(unittest.TestCase):
@@ -42,6 +42,64 @@ class PricingParserTests(unittest.TestCase):
         self.assertEqual(rows[0]["model"], "Claude Sonnet 4.5")
         self.assertEqual(rows[0]["token_type"], "input")
         self.assertEqual(rows[0]["price_per_1k"], 0.003)
+
+    def test_infer_provider_from_model_name(self):
+        self.assertEqual(_infer_provider("Nova Lite"), "Amazon")
+        self.assertEqual(_infer_provider("Titan Text G1 Express"), "Amazon")
+        self.assertEqual(_infer_provider("Nova Pro Latency Optimized"), "Amazon")
+        self.assertEqual(_infer_provider("TitanEmbeddingsV2-Text-input"), "Amazon")
+        self.assertEqual(_infer_provider("SomeOtherModel"), "Unknown")
+
+    def test_parse_token_prices_infers_amazon_provider_for_nova_and_titan(self):
+        items = [
+            {
+                "product": {
+                    "attributes": {
+                        "feature": "On-demand model invocation",
+                        "inferenceType": "Input On-demand",
+                        "model": "Nova Lite",
+                    }
+                },
+                "terms": {
+                    "OnDemand": {
+                        "sku.term": {
+                            "priceDimensions": {
+                                "dim": {
+                                    "unit": "1M tokens",
+                                    "pricePerUnit": {"USD": "0.06"},
+                                }
+                            }
+                        }
+                    }
+                },
+            },
+            {
+                "product": {
+                    "attributes": {
+                        "feature": "On-demand model invocation",
+                        "inferenceType": "Input On-demand",
+                        "model": "Titan Text G1 Express",
+                    }
+                },
+                "terms": {
+                    "OnDemand": {
+                        "sku.term": {
+                            "priceDimensions": {
+                                "dim": {
+                                    "unit": "1M tokens",
+                                    "pricePerUnit": {"USD": "0.20"},
+                                }
+                            }
+                        }
+                    }
+                },
+            },
+        ]
+
+        rows = parse_token_prices(items)
+        self.assertEqual(len(rows), 2)
+        for row in rows:
+            self.assertEqual(row["provider"], "Amazon")
 
     def test_multi_region_merge_adds_without_overwriting(self):
         """Rows from a second region are added; duplicates are not overwritten."""
