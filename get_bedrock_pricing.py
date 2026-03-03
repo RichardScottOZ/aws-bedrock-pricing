@@ -74,13 +74,19 @@ def fetch_all_bedrock_pricing(region: str) -> list[dict]:
     return items
 
 
-def _token_type(inference_type: str) -> str:
-    """Return 'input', 'output', or 'unknown' for the given inference type string."""
-    it = inference_type.lower()
-    if "input" in it:
-        return "input"
-    if "output" in it:
-        return "output"
+def _token_type(*hints: str) -> str:
+    """Return 'input', 'output', or 'unknown' from one or more hint strings.
+
+    Checks each hint (e.g. ``inferenceType``, ``usagetype``, price-dimension
+    ``description``) in order.  The first hint that unambiguously contains
+    'input' or 'output' wins.
+    """
+    for hint in hints:
+        h = hint.lower()
+        if "output" in h:
+            return "output"
+        if "input" in h:
+            return "input"
     return "unknown"
 
 
@@ -130,11 +136,14 @@ def parse_token_prices(items: list[dict]) -> list[dict]:
 
         # Keep only on-demand inference entries
         inference_type = attrs.get("inferenceType", "")
+        usagetype = attrs.get("usagetype", "")
         is_on_demand = (
             "on-demand" in feature.lower()
             or "on demand" in feature.lower()
             or "on-demand" in inference_type.lower()
             or "on demand" in inference_type.lower()
+            or "on-demand" in usagetype.lower()
+            or "on demand" in usagetype.lower()
         )
         if not is_on_demand:
             continue
@@ -163,7 +172,10 @@ def parse_token_prices(items: list[dict]) -> list[dict]:
                     if not price_usd:
                         continue
 
-                    token_type = _token_type(inference_type)
+                    description = dimension.get("description", "")
+                    token_type = _token_type(
+                        inference_type, usagetype, description
+                    )
 
                     rows.append(
                         {
