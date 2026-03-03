@@ -27,6 +27,17 @@ PRICING_URL = (
 
 DEFAULT_REGION = "us-east-1"
 
+# Regions to fetch pricing from when no specific region is provided.
+# Using multiple regions ensures models that are only priced in certain
+# regions (e.g. newer Claude versions) are all included in the table.
+DEFAULT_REGIONS = [
+    "us-east-1",
+    "us-west-2",
+    "eu-west-1",
+    "ap-northeast-1",
+    "ap-southeast-2",
+]
+
 # README markers
 TABLE_START = "<!-- PRICING_TABLE_START -->"
 TABLE_END = "<!-- PRICING_TABLE_END -->"
@@ -195,15 +206,20 @@ def build_table(rows: list[dict]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def update_readme(table_md: str, region: str) -> None:
+def update_readme(table_md: str, regions: "str | list[str]") -> None:
     """Replace the section between TABLE_START and TABLE_END in README.md."""
     with open(README_PATH, "r", encoding="utf-8") as fh:
         content = fh.read()
 
+    if isinstance(regions, list):
+        regions_label = ", ".join(regions)
+    else:
+        regions_label = regions
+
     timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     new_section = (
         f"{TABLE_START}\n"
-        f"<!-- Last updated: {timestamp} | Region: {region} -->\n\n"
+        f"<!-- Last updated: {timestamp} | Regions: {regions_label} -->\n\n"
         f"## AWS Bedrock On-Demand Token Pricing\n\n"
         f"> **Project Mantle** is Amazon Bedrock's OpenAI-compatible endpoint, "
         f"enabling the Chat Completions and Responses APIs with models such as "
@@ -229,23 +245,44 @@ def update_readme(table_md: str, region: str) -> None:
 
 
 def main():
-    region = DEFAULT_REGION
     if len(sys.argv) > 1:
         arg = sys.argv[1].strip()
         if not arg:
-            print(f"Warning: empty region argument, using default '{DEFAULT_REGION}'.")
+            print("Warning: empty region argument, using all default regions.")
+            regions = DEFAULT_REGIONS
         else:
-            region = arg
+            regions = [r.strip() for r in arg.split(",") if r.strip()]
+    else:
+        regions = DEFAULT_REGIONS
 
-    print(f"Fetching AWS Bedrock pricing for region: {region} …")
-    items = fetch_all_bedrock_pricing(region)
-    print(f"  Retrieved {len(items)} raw price items.")
+    # Collect rows from every region.  Duplicate (provider, model, token_type)
+    # keys are skipped so that prices found in an earlier region are preserved
+    # and not replaced by a later region's value.
+    all_rows: list[dict] = []
+    seen: set[tuple[str, str, str]] = set()  # (provider, model, token_type)
 
-    rows = parse_token_prices(items)
-    print(f"  Parsed {len(rows)} token-pricing rows.")
+    for region in regions:
+        print(f"Fetching AWS Bedrock pricing for region: {region} …")
+        try:
+            items = fetch_all_bedrock_pricing(region)
+            print(f"  Retrieved {len(items)} raw price items.")
+            rows = parse_token_prices(items)
+            print(f"  Parsed {len(rows)} token-pricing rows.")
+            added = 0
+            for row in rows:
+                key = (row["provider"], row["model"], row["token_type"])
+                if key not in seen:
+                    seen.add(key)
+                    all_rows.append(row)
+                    added += 1
+            print(f"  Added {added} new rows (total so far: {len(all_rows)}).")
+        except Exception as exc:
+            print(f"  Warning: failed to fetch pricing for {region}: {exc}; continuing with remaining regions.", file=sys.stderr)
 
-    table_md = build_table(rows)
-    update_readme(table_md, region)
+    print(f"Total: {len(all_rows)} unique token-pricing rows across {len(regions)} regions.")
+
+    table_md = build_table(all_rows)
+    update_readme(table_md, regions)
 
 
 if __name__ == "__main__":
