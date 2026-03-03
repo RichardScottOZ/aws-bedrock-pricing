@@ -1,21 +1,30 @@
 #!/usr/bin/env python3
 """
 Fetch AWS Bedrock on-demand token pricing for all foundation models
-(including Amazon Nova / Project Mantle) and write a Markdown table
-to README.md between the markers:
+(including Project Mantle / OpenAI-compatible models) and write a
+Markdown table to README.md between the markers:
 
   <!-- PRICING_TABLE_START -->
   <!-- PRICING_TABLE_END -->
+
+Pricing data is fetched from the AWS public bulk pricing endpoint –
+no AWS credentials are required.
 """
 
-import boto3
 import json
 import sys
+import urllib.request
 from datetime import datetime, timezone
 
-# AWS Pricing API is only available in these two regions.
-PRICING_REGION = "us-east-1"
-BEDROCK_REGION = "us-east-1"
+# Public AWS bulk pricing endpoint – no authentication required.
+# See: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/
+#      using-the-aws-price-list-bulk-api-fetching-price-list-files-manually.html
+PRICING_URL = (
+    "https://pricing.us-east-1.amazonaws.com"
+    "/offers/v1.0/aws/AmazonBedrock/current/{region}/index.json"
+)
+
+DEFAULT_REGION = "us-east-1"
 
 # README markers
 TABLE_START = "<!-- PRICING_TABLE_START -->"
@@ -25,28 +34,31 @@ README_PATH = "README.md"
 
 
 def fetch_all_bedrock_pricing(region: str) -> list[dict]:
-    """Return all on-demand inference price items for Amazon Bedrock in *region*.
+    """Return all price items for Amazon Bedrock in *region*.
 
-    Note: The AWS Pricing API itself is only available in ``us-east-1``
-    (``PRICING_REGION``), but *region* is used as a filter so that the returned
-    prices reflect the costs for that specific AWS deployment region.
+    Downloads the public AWS bulk pricing JSON for the given region and
+    reshapes each SKU into a ``{product: ..., terms: ...}`` dict that
+    matches the structure returned by the AWS ``get_products`` API, so
+    that :func:`parse_token_prices` can work with both.
+
+    No AWS credentials are required.
     """
-    client = boto3.client("pricing", region_name=PRICING_REGION)
-    kwargs = dict(
-        ServiceCode="AmazonBedrock",
-        Filters=[
-            {"Type": "TERM_MATCH", "Field": "regionCode", "Value": region},
-        ],
-        MaxResults=100,
-    )
+    url = PRICING_URL.format(region=region)
+    print(f"  Downloading: {url}")
+    with urllib.request.urlopen(url) as resp:  # noqa: S310 - HTTPS public endpoint
+        data = json.load(resp)
+
+    products = data.get("products", {})
+    on_demand_terms = data.get("terms", {}).get("OnDemand", {})
+
     items: list[dict] = []
-    while True:
-        resp = client.get_products(**kwargs)
-        items.extend(json.loads(p) for p in resp.get("PriceList", []))
-        next_token = resp.get("NextToken")
-        if not next_token:
-            break
-        kwargs["NextToken"] = next_token
+    for sku, product in products.items():
+        item = {
+            "product": product,
+            "terms": {"OnDemand": on_demand_terms.get(sku, {})},
+        }
+        items.append(item)
+
     return items
 
 
@@ -153,8 +165,11 @@ def update_readme(table_md: str, region: str) -> None:
         f"{TABLE_START}\n"
         f"<!-- Last updated: {timestamp} | Region: {region} -->\n\n"
         f"## AWS Bedrock On-Demand Token Pricing\n\n"
-        f"> **Note:** Amazon Nova models are Amazon's own foundation models, "
-        f"developed under the codename **Project Mantle**.\n\n"
+        f"> **Project Mantle** is Amazon Bedrock's OpenAI-compatible endpoint, "
+        f"enabling the Chat Completions and Responses APIs with models such as "
+        f"`openai.gpt-oss-20b` and `openai.gpt-oss-120b`. "
+        f"See the [bedrock-mantle docs](https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-mantle.html) "
+        f"for details.\n\n"
         f"{table_md}\n"
         f"{TABLE_END}"
     )
@@ -174,9 +189,13 @@ def update_readme(table_md: str, region: str) -> None:
 
 
 def main():
-    region = BEDROCK_REGION
+    region = DEFAULT_REGION
     if len(sys.argv) > 1:
-        region = sys.argv[1]
+        arg = sys.argv[1].strip()
+        if not arg:
+            print(f"Warning: empty region argument, using default '{DEFAULT_REGION}'.")
+        else:
+            region = arg
 
     print(f"Fetching AWS Bedrock pricing for region: {region} …")
     items = fetch_all_bedrock_pricing(region)

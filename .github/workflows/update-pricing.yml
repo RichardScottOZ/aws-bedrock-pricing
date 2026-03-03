@@ -24,14 +24,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install dependencies
-        run: pip install boto3
-
       - name: Fetch Bedrock pricing and update README
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          AWS_DEFAULT_REGION: us-east-1
         run: python get_bedrock_pricing.py "${{ github.event.inputs.region || 'us-east-1' }}"
 
       - name: Commit and push updated README
