@@ -11,7 +11,7 @@ No AWS credentials are required — pricing data is fetched from the
 [AWS public bulk pricing endpoint](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json).
 
 <!-- PRICING_TABLE_START -->
-<!-- Last updated: 2026-03-03 21:12 UTC | Regions: us-east-1, us-west-2, eu-west-1, ap-northeast-1, ap-southeast-2 -->
+<!-- Last updated: 2026-03-03 21:33 UTC | Regions: us-east-1, us-west-2, eu-west-1, ap-northeast-1, ap-southeast-2 -->
 
 ## AWS Bedrock On-Demand Token Pricing
 
@@ -35,11 +35,37 @@ No AWS credentials are required — pricing data is fetched from the
 | Amazon | Titan Text G1 Lite | $0.1500 | $0.2000 |
 | Amazon | Titan Text G1 Premier | $0.5000 | $1.5000 |
 | Amazon | TitanEmbeddingsV2-Text-input | $0.0200 | — |
-| Anthropic | Claude 2.0 | $8.0000 | — |
-| Anthropic | Claude 2.1 | $8.0000 | — |
-| Anthropic | Claude 3 Haiku | $0.2500 | — |
-| Anthropic | Claude 3 Sonnet | $3.0000 | — |
-| Anthropic | Claude Instant | $0.8000 | — |
+| AI21 Labs | Jamba 1.5 Large | $2.0000 | $8.0000 |
+| AI21 Labs | Jamba 1.5 Mini | $0.2000 | $0.4000 |
+| AI21 Labs | Jamba-Instruct | $0.5000 | $0.7000 |
+| AI21 Labs | Jurassic-2 Mid | $12.5000 | $12.5000 |
+| AI21 Labs | Jurassic-2 Ultra | $18.8000 | $18.8000 |
+| Anthropic | Claude | $8.0000 | $24.0000 |
+| Anthropic | Claude (100K) | $22.0400 | $65.3600 |
+| Anthropic | Claude 3 Haiku | $0.2500 | $1.2500 |
+| Anthropic | Claude 3 Opus | $15.0000 | $75.0000 |
+| Anthropic | Claude 3 Sonnet | $3.0000 | $15.0000 |
+| Anthropic | Claude 3.5 Haiku | $0.8000 | $4.0000 |
+| Anthropic | Claude 3.5 Sonnet | $3.0000 | $15.0000 |
+| Anthropic | Claude 3.5 Sonnet v2 | $3.0000 | $15.0000 |
+| Anthropic | Claude 3.7 Sonnet | $3.0000 | $15.0000 |
+| Anthropic | Claude Haiku 4.5 | $1.1000 | $5.5000 |
+| Anthropic | Claude Instant | $0.8000 | $2.4000 |
+| Anthropic | Claude Instant (100K) | $3.2600 | $11.0200 |
+| Anthropic | Claude Opus 4 | $15.0000 | $75.0000 |
+| Anthropic | Claude Opus 4.1 | $15.0000 | $75.0000 |
+| Anthropic | Claude Opus 4.5 | $5.5000 | $27.5000 |
+| Anthropic | Claude Opus 4.6 | $5.5000 | $27.5000 |
+| Anthropic | Claude Sonnet 4 | $3.0000 | $15.0000 |
+| Anthropic | Claude Sonnet 4.5 | $3.3000 | $16.5000 |
+| Anthropic | Claude Sonnet 4.6 | $3.3000 | $16.5000 |
+| Cohere | Cohere Command R | $0.5000 | $1.5000 |
+| Cohere | Cohere Command R+ | $3.0000 | $15.0000 |
+| Cohere | Cohere Embed 3 Model - English | $0.1000 | — |
+| Cohere | Cohere Embed 4 Model | $0.1200 | — |
+| Cohere | Cohere Embed Model 3 - Multilingual | $0.1000 | — |
+| Cohere | Cohere Generate Model - Command | $1.0000 | $2.0000 |
+| Cohere | Cohere Generate Model - Command-Light | $0.3000 | $0.6000 |
 | DeepSeek | DeepSeek V3.1 | $1.0150 | $0.8400 |
 | DeepSeek | DeepSeek v3.2 | $0.3100 | $0.9250 |
 | DeepSeek | R1 | $1.3500 | $5.4000 |
@@ -61,6 +87,8 @@ No AWS credentials are required — pricing data is fetched from the
 | Meta | Llama 3.3 70B Custom | $0.7200 | $0.7200 |
 | Meta | Llama 4 Maverick 17B | $0.2400 | $0.9700 |
 | Meta | Llama 4 Scout 17B | $0.1700 | $0.6600 |
+| Meta | Meta Llama 2 Chat 13B | $0.7500 | $1.0000 |
+| Meta | Meta Llama 2 Chat 70B | $1.9500 | $2.5600 |
 | Minimax AI | Minimax M2 | $0.3000 | $1.2000 |
 | Minimax AI | Minimax M2.1 | $0.1500 | $0.6000 |
 | Mistral | Magistral Small 1.2 | $0.2500 | $2.6300 |
@@ -92,6 +120,9 @@ No AWS credentials are required — pricing data is fetched from the
 | Qwen | Qwen3 Coder Next | $0.2500 | $2.1000 |
 | Qwen | Qwen3 Next 80B A3B | $0.0700 | $0.6000 |
 | Qwen | Qwen3 VL 235B A22B | $0.5300 | $1.3300 |
+| TwelveLabs | TwelveLabs Pegasus 1.2 | — | $7.5000 |
+| Writer | Palmyra X4 | $2.5000 | $10.0000 |
+| Writer | Palmyra X5 | $0.6000 | $6.0000 |
 | Z AI | GLM 4.7 | $0.3000 | $2.2000 |
 | Z AI | GLM 4.7 Flash | $0.0700 | $0.7000 |
 

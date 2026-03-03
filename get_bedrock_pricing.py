@@ -12,6 +12,7 @@ no AWS credentials are required.
 """
 
 import json
+import os
 import re
 import sys
 import urllib.request
@@ -23,6 +24,14 @@ from datetime import datetime, timezone
 PRICING_URL = (
     "https://pricing.us-east-1.amazonaws.com"
     "/offers/v1.0/aws/AmazonBedrock/current/{region}/index.json"
+)
+
+# Global foundation-models endpoint – covers all Anthropic Claude models
+# (including newer 4.x versions) and other providers with complete
+# input + output per-1M-token pricing.
+FOUNDATION_MODELS_URL = (
+    "https://pricing.us-east-1.amazonaws.com"
+    "/offers/v1.0/aws/AmazonBedrockFoundationModels/current/index.json"
 )
 
 DEFAULT_REGION = "us-east-1"
@@ -38,11 +47,18 @@ DEFAULT_REGIONS = [
     "ap-southeast-2",
 ]
 
+DATA_DIR = "data"
+PRICING_DATA_PATH = os.path.join(DATA_DIR, "pricing.json")
+
 # README markers
 TABLE_START = "<!-- PRICING_TABLE_START -->"
 TABLE_END = "<!-- PRICING_TABLE_END -->"
 
 README_PATH = "README.md"
+
+# Canonical regions to check when a model is missing from us-east-1 in the
+# foundation-models endpoint (some newer models appear only in us-east-2).
+FOUNDATION_MODEL_REGIONS = ["us-east-1", "us-east-2", "us-west-2"]
 
 
 def fetch_all_bedrock_pricing(region: str) -> list[dict]:
@@ -72,6 +88,99 @@ def fetch_all_bedrock_pricing(region: str) -> list[dict]:
         items.append(item)
 
     return items
+
+
+def fetch_foundation_model_pricing() -> dict:
+    """Download the AmazonBedrockFoundationModels bulk pricing JSON.
+
+    This global endpoint provides complete input *and* output per-token
+    pricing for Anthropic Claude models (including the 4.x family) and
+    several other providers that are missing or incomplete in the
+    per-region AmazonBedrock endpoint.
+
+    No AWS credentials are required.
+    """
+    url = FOUNDATION_MODELS_URL
+    print(f"  Downloading: {url}")
+    with urllib.request.urlopen(url) as resp:  # noqa: S310 - HTTPS public endpoint
+        return json.load(resp)
+
+
+def parse_foundation_model_rows(data: dict) -> list[dict]:
+    """Extract per-model input/output token prices from foundation-model data.
+
+    Prices in the ``AmazonBedrockFoundationModels`` endpoint are expressed in
+    USD per **1 million** tokens, so they are divided by 1 000 to yield the
+    per-1K-token value that the rest of the pipeline uses.
+
+    Only *standard* on-demand pricing entries are returned – entries with
+    modifiers such as *Global* (cross-region), *LCtx* (long context), *Batch*,
+    *LatencyOptimized*, *Cache*, and *Reserved* are skipped.  This keeps the
+    table focused on the baseline per-token cost.
+
+    Because the same model often appears across multiple regions, the function
+    iterates over FOUNDATION_MODEL_REGIONS in order and takes the first price
+    found for each (provider, model, token_type) triple.
+    """
+    products = data.get("products", {})
+    on_demand_terms = data.get("terms", {}).get("OnDemand", {})
+
+    rows: list[dict] = []
+    seen: set[tuple[str, str, str]] = set()
+
+    # Build a quick lookup: region → list of (sku, attrs)
+    by_region: dict[str, list[tuple[str, dict]]] = {}
+    for sku, product in products.items():
+        attrs = product.get("attributes", {})
+        region = attrs.get("regionCode", "")
+        by_region.setdefault(region, []).append((sku, attrs))
+
+    for region in FOUNDATION_MODEL_REGIONS:
+        for sku, attrs in by_region.get(region, []):
+            servicename = attrs.get("servicename", "")
+            usagetype = attrs.get("usagetype", "")
+
+            # usagetype format: "USE1-MP:USE1_InputTokenCount-Units"
+            # Extract the part after ":" to check for standard patterns.
+            suffix = usagetype.split(":")[-1] if ":" in usagetype else ""
+            if not re.match(r"^[A-Z0-9]+_(Input|Output)TokenCount-Units$", suffix):
+                continue
+
+            tok_type = "input" if "_Input" in suffix else "output"
+
+            # Strip the "(Amazon Bedrock Edition)" tag from the service name
+            # to get a clean model name.
+            model_name = re.sub(
+                r"\s*\(Amazon Bedrock Edition\)\s*", "", servicename
+            ).strip()
+            if not model_name:
+                continue
+
+            provider = _infer_provider(model_name)
+
+            key = (provider, model_name, tok_type)
+            if key in seen:
+                continue
+
+            term = on_demand_terms.get(sku, {})
+            for term_values in term.values():
+                for dim in term_values.get("priceDimensions", {}).values():
+                    price_str = dim.get("pricePerUnit", {}).get("USD", "")
+                    if not price_str:
+                        continue
+                    # Prices here are per 1M tokens; convert to per 1K.
+                    price_per_1k = float(price_str) / 1_000.0
+                    seen.add(key)
+                    rows.append(
+                        {
+                            "provider": provider,
+                            "model": model_name,
+                            "token_type": tok_type,
+                            "price_per_1k": price_per_1k,
+                        }
+                    )
+
+    return rows
 
 
 def _token_type(*hints: str) -> str:
@@ -123,6 +232,20 @@ def _infer_provider(model_name: str) -> str:
     name = model_name.lower()
     if "nova" in name or "titan" in name:
         return "Amazon"
+    if "claude" in name:
+        return "Anthropic"
+    if "cohere" in name or "command" in name:
+        return "Cohere"
+    if "llama" in name:
+        return "Meta"
+    if "jamba" in name or "jurassic" in name:
+        return "AI21 Labs"
+    if "stable" in name or "sdxl" in name:
+        return "Stability AI"
+    if "twelvelabs" in name or "marengo" in name or "pegasus" in name:
+        return "TwelveLabs"
+    if "palmyra" in name:
+        return "Writer"
     return "Unknown"
 
 
@@ -264,6 +387,30 @@ def update_readme(table_md: str, regions: "str | list[str]") -> None:
     print(f"README.md updated with pricing table ({timestamp}).")
 
 
+def save_pricing_data(rows: list[dict], regions: list[str]) -> None:
+    """Persist the final pricing rows as a JSON file for auditing."""
+    os.makedirs(DATA_DIR, exist_ok=True)
+    timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    # Round price_per_1k to 10 significant decimal places to avoid
+    # floating-point representation artefacts (e.g. 0.00011999999999… → 0.00012).
+    def _clean(row: dict) -> dict:
+        return {**row, "price_per_1k": round(row["price_per_1k"], 10)}
+
+    payload = {
+        "last_updated": timestamp,
+        "regions": regions,
+        "model_count": len({(r["provider"], r["model"]) for r in rows}),
+        "rows": sorted(
+            [_clean(r) for r in rows],
+            key=lambda r: (r["provider"].lower(), r["model"].lower(), r["token_type"]),
+        ),
+    }
+    with open(PRICING_DATA_PATH, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh, indent=2)
+    print(f"Pricing data saved to {PRICING_DATA_PATH} ({len(rows)} rows).")
+
+
 def main():
     if len(sys.argv) > 1:
         arg = sys.argv[1].strip()
@@ -275,12 +422,38 @@ def main():
     else:
         regions = DEFAULT_REGIONS
 
-    # Collect rows from every region.  Duplicate (provider, model, token_type)
-    # keys are skipped so that prices found in an earlier region are preserved
-    # and not replaced by a later region's value.
+    # Collect rows from every source.  Duplicate (provider, model, token_type)
+    # keys are skipped so that prices found in an earlier source are preserved
+    # and not replaced by a later source's value.
     all_rows: list[dict] = []
     seen: set[tuple[str, str, str]] = set()  # (provider, model, token_type)
 
+    # ── Step 1: Foundation-models endpoint (Anthropic 4.x and other providers) ──
+    # This global endpoint has complete input+output pricing for all Claude
+    # generations (including 4.5, 4.6) and several other providers that are
+    # absent or incomplete in the per-region AmazonBedrock endpoint.
+    print("Fetching AWS Bedrock Foundation Models pricing (global) …")
+    try:
+        fm_data = fetch_foundation_model_pricing()
+        fm_rows = parse_foundation_model_rows(fm_data)
+        print(f"  Parsed {len(fm_rows)} foundation-model token-pricing rows.")
+        added = 0
+        for row in fm_rows:
+            key = (row["provider"], row["model"], row["token_type"])
+            if key not in seen:
+                seen.add(key)
+                all_rows.append(row)
+                added += 1
+        print(f"  Added {added} new rows (total so far: {len(all_rows)}).")
+    except Exception as exc:
+        print(
+            f"  Warning: failed to fetch foundation-model pricing: {exc}; "
+            "continuing with regional endpoints.",
+            file=sys.stderr,
+        )
+
+    # ── Step 2: Regional AmazonBedrock endpoints (Amazon Nova, Titan, and ──
+    # newer third-party models not in the foundation-models endpoint)
     for region in regions:
         print(f"Fetching AWS Bedrock pricing for region: {region} …")
         try:
@@ -292,6 +465,10 @@ def main():
             for row in rows:
                 key = (row["provider"], row["model"], row["token_type"])
                 if key not in seen:
+                    # Skip Anthropic models from regional endpoints; they are
+                    # covered more completely by the foundation-models endpoint.
+                    if row["provider"] == "Anthropic":
+                        continue
                     seen.add(key)
                     all_rows.append(row)
                     added += 1
@@ -303,6 +480,7 @@ def main():
 
     table_md = build_table(all_rows)
     update_readme(table_md, regions)
+    save_pricing_data(all_rows, regions)
 
 
 if __name__ == "__main__":
