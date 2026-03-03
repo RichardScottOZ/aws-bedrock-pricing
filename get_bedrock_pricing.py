@@ -12,6 +12,7 @@ no AWS credentials are required.
 """
 
 import json
+import re
 import sys
 import urllib.request
 from datetime import datetime, timezone
@@ -72,6 +73,34 @@ def _token_type(inference_type: str) -> str:
     return "unknown"
 
 
+def _price_unit_to_per_1k_multiplier(unit: str) -> float | None:
+    """Return multiplier to convert *unit* prices into price-per-1K-tokens."""
+    unit_l = unit.lower().strip()
+    if "token" not in unit_l:
+        return None
+
+    if unit_l in {"token", "tokens"}:
+        return 1000.0
+
+    match = re.match(r"^([\d,]*\.?\d+)\s*([kmb]?)\s*tokens?$", unit_l)
+    if not match:
+        return None
+
+    amount = float(match.group(1).replace(",", ""))
+    suffix = match.group(2)
+    if suffix == "k":
+        amount *= 1_000
+    elif suffix == "m":
+        amount *= 1_000_000
+    elif suffix == "b":
+        amount *= 1_000_000_000
+
+    if amount <= 0:
+        return None
+
+    return 1_000 / amount
+
+
 def parse_token_prices(items: list[dict]) -> list[dict]:
     """Extract per-model input/output token prices from raw price items."""
     rows: list[dict] = []
@@ -108,7 +137,8 @@ def parse_token_prices(items: list[dict]) -> list[dict]:
             for term in term_type.values():
                 for dimension in term.get("priceDimensions", {}).values():
                     unit = dimension.get("unit", "")
-                    if unit != "1K tokens":
+                    unit_multiplier = _price_unit_to_per_1k_multiplier(unit)
+                    if unit_multiplier is None:
                         continue
                     price_usd = dimension.get("pricePerUnit", {}).get("USD", "")
                     if not price_usd:
@@ -121,7 +151,7 @@ def parse_token_prices(items: list[dict]) -> list[dict]:
                             "provider": provider,
                             "model": model,
                             "token_type": token_type,
-                            "price_per_1k": float(price_usd),
+                            "price_per_1k": float(price_usd) * unit_multiplier,
                         }
                     )
 
