@@ -11,7 +11,7 @@ No AWS credentials are required — pricing data is fetched from the
 [AWS public bulk pricing endpoint](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json).
 
 <!-- PRICING_TABLE_START -->
-<!-- Last updated: 2026-03-03 20:47 UTC | Regions: us-east-1, us-west-2, eu-west-1, ap-northeast-1, ap-southeast-2 -->
+<!-- Last updated: 2026-03-03 21:12 UTC | Regions: us-east-1, us-west-2, eu-west-1, ap-northeast-1, ap-southeast-2 -->
 
 ## AWS Bedrock On-Demand Token Pricing
 
