@@ -83,10 +83,10 @@ def _token_type(*hints: str) -> str:
     """
     for hint in hints:
         h = hint.lower()
-        if "output" in h:
-            return "output"
         if "input" in h:
             return "input"
+        if "output" in h:
+            return "output"
     return "unknown"
 
 
