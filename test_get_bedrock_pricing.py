@@ -1,6 +1,6 @@
 import unittest
 
-from get_bedrock_pricing import _infer_provider, _price_unit_to_per_1k_multiplier, _token_type, build_table, parse_token_prices
+from get_bedrock_pricing import _infer_provider, _price_unit_to_per_1k_multiplier, _token_type, build_table, parse_foundation_model_rows, parse_token_prices
 
 
 class PricingParserTests(unittest.TestCase):
@@ -370,6 +370,102 @@ class PricingParserTests(unittest.TestCase):
                     line,
                     f"Anthropic model line has missing price: {line}",
                 )
+
+    def test_parse_foundation_model_rows_extracts_claude_pricing(self):
+        """parse_foundation_model_rows returns correct rows from the
+        AmazonBedrockFoundationModels JSON structure."""
+        # Minimal mock of the bulk JSON returned by the foundation-models endpoint.
+        data = {
+            "products": {
+                "SKU_INPUT": {
+                    "sku": "SKU_INPUT",
+                    "attributes": {
+                        "servicename": "Claude Sonnet 4.6 (Amazon Bedrock Edition)",
+                        "usagetype": "USE1-MP:USE1_InputTokenCount-Units",
+                        "regionCode": "us-east-1",
+                    },
+                },
+                "SKU_OUTPUT": {
+                    "sku": "SKU_OUTPUT",
+                    "attributes": {
+                        "servicename": "Claude Sonnet 4.6 (Amazon Bedrock Edition)",
+                        "usagetype": "USE1-MP:USE1_OutputTokenCount-Units",
+                        "regionCode": "us-east-1",
+                    },
+                },
+                # Should be skipped: Long Context modifier
+                "SKU_LCTX": {
+                    "sku": "SKU_LCTX",
+                    "attributes": {
+                        "servicename": "Claude Sonnet 4.6 (Amazon Bedrock Edition)",
+                        "usagetype": "USE1-MP:USE1_InputTokenCount_LCtx-Units",
+                        "regionCode": "us-east-1",
+                    },
+                },
+            },
+            "terms": {
+                "OnDemand": {
+                    "SKU_INPUT": {
+                        "SKU_INPUT.TERM": {
+                            "priceDimensions": {
+                                "dim": {
+                                    "unit": "Units",
+                                    "pricePerUnit": {"USD": "3.3000000000"},
+                                    "description": "Million Input Tokens",
+                                }
+                            }
+                        }
+                    },
+                    "SKU_OUTPUT": {
+                        "SKU_OUTPUT.TERM": {
+                            "priceDimensions": {
+                                "dim": {
+                                    "unit": "Units",
+                                    "pricePerUnit": {"USD": "16.5000000000"},
+                                    "description": "Million Output Tokens",
+                                }
+                            }
+                        }
+                    },
+                    "SKU_LCTX": {
+                        "SKU_LCTX.TERM": {
+                            "priceDimensions": {
+                                "dim": {
+                                    "unit": "Units",
+                                    "pricePerUnit": {"USD": "6.6000000000"},
+                                    "description": "Million Input Tokens Long Context",
+                                }
+                            }
+                        }
+                    },
+                }
+            },
+        }
+
+        rows = parse_foundation_model_rows(data)
+
+        # Only input + output standard rows; the LCtx entry must be excluded.
+        self.assertEqual(len(rows), 2)
+
+        input_row = next(r for r in rows if r["token_type"] == "input")
+        output_row = next(r for r in rows if r["token_type"] == "output")
+
+        self.assertEqual(input_row["provider"], "Anthropic")
+        self.assertEqual(input_row["model"], "Claude Sonnet 4.6")
+        # Price is per 1M in the source; the function converts to per 1K.
+        self.assertAlmostEqual(input_row["price_per_1k"], 0.0033)
+
+        self.assertEqual(output_row["provider"], "Anthropic")
+        self.assertAlmostEqual(output_row["price_per_1k"], 0.0165)
+
+    def test_infer_provider_extended_providers(self):
+        """_infer_provider handles providers added for the foundation-models endpoint."""
+        self.assertEqual(_infer_provider("Claude Sonnet 4.6"), "Anthropic")
+        self.assertEqual(_infer_provider("Cohere Command R+"), "Cohere")
+        self.assertEqual(_infer_provider("Meta Llama 2 Chat 70B"), "Meta")
+        self.assertEqual(_infer_provider("Jamba 1.5 Large"), "AI21 Labs")
+        self.assertEqual(_infer_provider("Stable Diffusion 3 Large v1.0"), "Stability AI")
+        self.assertEqual(_infer_provider("Palmyra X5"), "Writer")
 
 
 if __name__ == "__main__":
