@@ -11,7 +11,7 @@ No AWS credentials are required — pricing data is fetched from the
 [AWS public bulk pricing endpoint](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json).
 
 <!-- PRICING_TABLE_START -->
-<!-- Last updated: 2026-03-03 18:26 UTC | Regions: us-east-1 -->
+<!-- Last updated: 2026-03-03 20:47 UTC | Regions: us-east-1, us-west-2, eu-west-1, ap-northeast-1, ap-southeast-2 -->
 
 ## AWS Bedrock On-Demand Token Pricing
 
@@ -19,16 +19,16 @@ No AWS credentials are required — pricing data is fetched from the
 
 | Provider | Model | Input ($/1M tokens) | Output ($/1M tokens) |
 |----------|-------|--------------------:|---------------------:|
-| Amazon | Nova 2.0 Lite | $0.5775 | $2.7500 |
-| Amazon | Nova 2.0 Omni | $0.6000 | $22.0000 |
-| Amazon | Nova 2.0 Pro | $0.6875 | $19.2500 |
+| Amazon | Nova 2.0 Lite | $0.3300 | $1.3750 |
+| Amazon | Nova 2.0 Omni | $0.6000 | $1.4000 |
+| Amazon | Nova 2.0 Pro | $0.6875 | $5.5000 |
 | Amazon | Nova Lite | $0.0600 | $0.2400 |
 | Amazon | Nova Micro | $0.0350 | $0.1400 |
-| Amazon | Nova Premier | $4.3750 | $12.5000 |
-| Amazon | Nova Pro | $0.8000 | $5.6000 |
+| Amazon | Nova Premier | $1.2500 | $6.2500 |
+| Amazon | Nova Pro | $0.4000 | $3.2000 |
 | Amazon | Nova Pro Latency Optimized | $1.0000 | $4.0000 |
-| Amazon | Nova Sonic | $3.4000 | $0.2400 |
-| Amazon | Nova Sonic 2.0 | $3.0000 | $2.7500 |
+| Amazon | Nova Sonic | $0.0600 | $13.6000 |
+| Amazon | Nova Sonic 2.0 | $0.3300 | $12.0000 |
 | Amazon | Titan Embeddings G1 Image | $0.8000 | — |
 | Amazon | Titan Embeddings G1 Text | $0.1000 | — |
 | Amazon | Titan Text G1 Express | $0.2000 | $0.6000 |
@@ -40,14 +40,16 @@ No AWS credentials are required — pricing data is fetched from the
 | Anthropic | Claude 3 Haiku | $0.2500 | — |
 | Anthropic | Claude 3 Sonnet | $3.0000 | — |
 | Anthropic | Claude Instant | $0.8000 | — |
-| DeepSeek | DeepSeek v3.2 | $0.6200 | $3.2375 |
+| DeepSeek | DeepSeek V3.1 | $1.0150 | $0.8400 |
+| DeepSeek | DeepSeek v3.2 | $0.3100 | $0.9250 |
 | DeepSeek | R1 | $1.3500 | $5.4000 |
-| Google | Gemma 3 12B | $0.0500 | $0.2900 |
-| Google | Gemma 3 27B | $0.2300 | $0.1900 |
-| Google | Gemma 3 4B | $0.0200 | $0.1400 |
-| Kimi AI | Kimi K2 Thinking | $0.3000 | $4.3800 |
+| Google | Gemma 3 12B | $0.1600 | $0.1500 |
+| Google | Gemma 3 27B | $0.1200 | $0.3800 |
+| Google | Gemma 3 4B | $0.0400 | $0.0400 |
+| Kimi AI | Kimi K2 Thinking | $1.0500 | $1.2500 |
 | Meta | Llama 3 70B | $2.6500 | $3.5000 |
 | Meta | Llama 3 8B | $0.3000 | $0.6000 |
+| Meta | Llama 3.1 405B | $2.4000 | $2.4000 |
 | Meta | Llama 3.1 70B | $0.7200 | $0.7200 |
 | Meta | Llama 3.1 70B Latency Optimized | $0.9000 | $0.9000 |
 | Meta | Llama 3.1 8B | $0.2200 | $0.2200 |
@@ -56,37 +58,41 @@ No AWS credentials are required — pricing data is fetched from the
 | Meta | Llama 3.2 3B | $0.1500 | $0.1500 |
 | Meta | Llama 3.2 90B | $0.7200 | $0.7200 |
 | Meta | Llama 3.3 70B | $0.7200 | $0.7200 |
+| Meta | Llama 3.3 70B Custom | $0.7200 | $0.7200 |
 | Meta | Llama 4 Maverick 17B | $0.2400 | $0.9700 |
 | Meta | Llama 4 Scout 17B | $0.1700 | $0.6600 |
-| Minimax AI | Minimax M2 | $0.5200 | $0.6000 |
+| Minimax AI | Minimax M2 | $0.3000 | $1.2000 |
 | Minimax AI | Minimax M2.1 | $0.1500 | $0.6000 |
-| Mistral | Magistral Small 1.2 | $0.8800 | $0.7500 |
-| Mistral | Ministral 14B 3.0 | $0.2000 | $0.1000 |
-| Mistral | Ministral 3B 3.0 | $0.1000 | $0.1000 |
-| Mistral | Ministral 8B 3.0 | $0.0700 | $0.2600 |
+| Mistral | Magistral Small 1.2 | $0.2500 | $2.6300 |
+| Mistral | Ministral 14B 3.0 | $0.1000 | $0.3500 |
+| Mistral | Ministral 3B 3.0 | $0.0500 | $0.1700 |
+| Mistral | Ministral 8B 3.0 | $0.1500 | $0.0700 |
 | Mistral | Mistral 7B | $0.1500 | $0.2000 |
 | Mistral | Mistral Large | $4.0000 | $12.0000 |
-| Mistral | Mistral Large 3 | $0.5000 | $1.5000 |
+| Mistral | Mistral Large 2407 | $2.0000 | $6.0000 |
+| Mistral | Mistral Large 3 | $0.2500 | $0.7500 |
 | Mistral | Mistral Small | $1.0000 | $3.0000 |
 | Mistral | Mixtral 8x7B | $0.4500 | $0.7000 |
 | Mistral | Pixtral Large 25.02 | $2.0000 | $6.0000 |
-| Mistral | Voxtral Mini 1.0 | $0.0400 | $0.0700 |
-| Mistral | Voxtral Small 1.0 | $0.1000 | $0.3000 |
-| Mistral AI | Devstral | $0.2000 | $1.0000 |
-| Moonshot AI | Kimi K2.5 | $0.3000 | $5.2500 |
-| Nvidia | Nemotron Nano 3 30B | $0.0300 | $0.4200 |
-| Nvidia | NVIDIA Nemotron Nano 2 | $0.1100 | $0.1200 |
-| Nvidia | NVIDIA Nemotron Nano 2 VL | $0.2000 | $1.0500 |
-| OpenAI | GPT OSS Safeguard 120B | $0.1500 | $0.3000 |
-| OpenAI | GPT OSS Safeguard 20B | $0.0700 | $0.3500 |
-| OpenAI | gpt-oss-120b | $0.2625 | $0.3000 |
-| OpenAI | gpt-oss-20b | $0.0350 | $0.3000 |
-| Qwen | Qwen3 32B | $0.0750 | $0.3000 |
-| Qwen | Qwen3 Coder 30B A3B | $0.0750 | $0.3000 |
-| Qwen | Qwen3 Coder Next | $0.8750 | $1.2000 |
-| Qwen | Qwen3 Next 80B A3B | $0.2600 | $2.1000 |
-| Qwen | Qwen3 VL 235B A22B | $0.2600 | $4.6600 |
-| Z AI | GLM 4.7 | $1.0500 | $1.1000 |
-| Z AI | GLM 4.7 Flash | $0.1225 | $0.4000 |
+| Mistral | Voxtral Mini 1.0 | $0.0200 | $0.0400 |
+| Mistral | Voxtral Small 1.0 | $0.0500 | $0.5200 |
+| Mistral AI | Devstral | $0.7000 | $2.0000 |
+| Moonshot AI | Kimi K2.5 | $0.6000 | $1.5000 |
+| Nvidia | Nemotron Nano 3 30B | $0.0600 | $0.2400 |
+| Nvidia | NVIDIA Nemotron Nano 2 | $0.0600 | $0.2300 |
+| Nvidia | NVIDIA Nemotron Nano 2 VL | $0.3500 | $0.3000 |
+| OpenAI | GPT OSS Safeguard 120B | $0.0700 | $0.6000 |
+| OpenAI | GPT OSS Safeguard 20B | $0.0300 | $0.2000 |
+| OpenAI | gpt-oss-120b | $0.1500 | $0.6000 |
+| OpenAI | gpt-oss-20b | $0.1225 | $0.1500 |
+| Qwen | Qwen3 235B A22B 2507 | $0.1100 | $1.5400 |
+| Qwen | Qwen3 32B | $0.2625 | $1.0500 |
+| Qwen | Qwen3 Coder 30B A3B | $0.2625 | $1.0500 |
+| Qwen | Qwen3 Coder 480B A35B | $0.7875 | $0.9000 |
+| Qwen | Qwen3 Coder Next | $0.2500 | $2.1000 |
+| Qwen | Qwen3 Next 80B A3B | $0.0700 | $0.6000 |
+| Qwen | Qwen3 VL 235B A22B | $0.5300 | $1.3300 |
+| Z AI | GLM 4.7 | $0.3000 | $2.2000 |
+| Z AI | GLM 4.7 Flash | $0.0700 | $0.7000 |
 
 <!-- PRICING_TABLE_END -->
