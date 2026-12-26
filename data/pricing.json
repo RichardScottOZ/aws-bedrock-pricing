@@ -1,10 +1,13 @@
 {
-  "last_updated": "2026-12-26T03:14:59Z",
+  "last_updated": "2026-12-26T04:09:11Z",
   "regions": [
     "us-east-1",
+    "us-west-2",
+    "eu-west-1",
+    "ap-northeast-1",
     "ap-southeast-2"
   ],
-  "model_count": 93,
+  "model_count": 141,
   "rows": [
     {
       "provider": "AI21 Labs",
@@ -68,45 +71,57 @@
     },
     {
       "provider": "Amazon",
+      "model": "Amazon Ergo 1.0",
+      "token_type": "input",
+      "price_per_1k": 0.001
+    },
+    {
+      "provider": "Amazon",
+      "model": "Amazon Ergo 1.0",
+      "token_type": "output",
+      "price_per_1k": 0.003
+    },
+    {
+      "provider": "Amazon",
       "model": "Nova 2.0 Lite",
       "token_type": "input",
-      "price_per_1k": 0.00033
+      "price_per_1k": 0.0003
     },
     {
       "provider": "Amazon",
       "model": "Nova 2.0 Lite",
       "token_type": "output",
-      "price_per_1k": 0.001375
+      "price_per_1k": 0.0025
     },
     {
       "provider": "Amazon",
       "model": "Nova 2.0 Omni",
       "token_type": "input",
-      "price_per_1k": 0.0006
+      "price_per_1k": 0.0003
     },
     {
       "provider": "Amazon",
       "model": "Nova 2.0 Omni",
       "token_type": "output",
-      "price_per_1k": 0.0014
+      "price_per_1k": 0.0025
     },
     {
       "provider": "Amazon",
       "model": "Nova 2.0 Pro",
       "token_type": "input",
-      "price_per_1k": 0.0006875
+      "price_per_1k": 0.00125
     },
     {
       "provider": "Amazon",
       "model": "Nova 2.0 Pro",
       "token_type": "output",
-      "price_per_1k": 0.0055
+      "price_per_1k": 0.01
     },
     {
       "provider": "Amazon",
       "model": "Nova 2.5 Sonic",
       "token_type": "input",
-      "price_per_1k": 0.003
+      "price_per_1k": 0.00033
     },
     {
       "provider": "Amazon",
@@ -148,19 +163,19 @@
       "provider": "Amazon",
       "model": "Nova Premier",
       "token_type": "input",
-      "price_per_1k": 0.00125
+      "price_per_1k": 0.0025
     },
     {
       "provider": "Amazon",
       "model": "Nova Premier",
       "token_type": "output",
-      "price_per_1k": 0.00625
+      "price_per_1k": 0.0125
     },
     {
       "provider": "Amazon",
       "model": "Nova Pro",
       "token_type": "input",
-      "price_per_1k": 0.0004
+      "price_per_1k": 0.0008
     },
     {
       "provider": "Amazon",
@@ -190,7 +205,7 @@
       "provider": "Amazon",
       "model": "Nova Sonic",
       "token_type": "output",
-      "price_per_1k": 0.0136
+      "price_per_1k": 0.00024
     },
     {
       "provider": "Amazon",
@@ -202,7 +217,7 @@
       "provider": "Amazon",
       "model": "Nova Sonic 2.0",
       "token_type": "output",
-      "price_per_1k": 0.012
+      "price_per_1k": 0.00275
     },
     {
       "provider": "Amazon",
@@ -260,15 +275,99 @@
     },
     {
       "provider": "Anthropic",
+      "model": "Claude Fable 5",
+      "token_type": "input",
+      "price_per_1k": 0.01
+    },
+    {
+      "provider": "Anthropic",
+      "model": "Claude Fable 5",
+      "token_type": "output",
+      "price_per_1k": 0.05
+    },
+    {
+      "provider": "Anthropic",
+      "model": "Claude Fable 5.1",
+      "token_type": "input",
+      "price_per_1k": 0.01
+    },
+    {
+      "provider": "Anthropic",
+      "model": "Claude Fable 5.1",
+      "token_type": "output",
+      "price_per_1k": 0.05
+    },
+    {
+      "provider": "Anthropic",
+      "model": "Claude Fable 5.2",
+      "token_type": "input",
+      "price_per_1k": 0.008
+    },
+    {
+      "provider": "Anthropic",
+      "model": "Claude Fable 5.2",
+      "token_type": "output",
+      "price_per_1k": 0.04
+    },
+    {
+      "provider": "Anthropic",
       "model": "Claude Haiku 4.5",
       "token_type": "input",
-      "price_per_1k": 0.0011
+      "price_per_1k": 0.001
     },
     {
       "provider": "Anthropic",
       "model": "Claude Haiku 4.5",
       "token_type": "output",
-      "price_per_1k": 0.0055
+      "price_per_1k": 0.005
+    },
+    {
+      "provider": "Anthropic",
+      "model": "Claude Haiku 5.5",
+      "token_type": "input",
+      "price_per_1k": 0.0001
+    },
+    {
+      "provider": "Anthropic",
+      "model": "Claude Haiku 5.5",
+      "token_type": "output",
+      "price_per_1k": 0.0005
+    },
+    {
+      "provider": "Anthropic",
+      "model": "Claude Mythos 5",
+      "token_type": "input",
+      "price_per_1k": 0.011
+    },
+    {
+      "provider": "Anthropic",
+      "model": "Claude Mythos 5",
+      "token_type": "output",
+      "price_per_1k": 0.055
+    },
+    {
+      "provider": "Anthropic",
+      "model": "Claude Mythos 5.1",
+      "token_type": "input",
+      "price_per_1k": 0.01
+    },
+    {
+      "provider": "Anthropic",
+      "model": "Claude Mythos 5.1",
+      "token_type": "output",
+      "price_per_1k": 0.05
+    },
+    {
+      "provider": "Anthropic",
+      "model": "Claude Mythos 5.2",
+      "token_type": "input",
+      "price_per_1k": 0.008
+    },
+    {
+      "provider": "Anthropic",
+      "model": "Claude Mythos 5.2",
+      "token_type": "output",
+      "price_per_1k": 0.04
     },
     {
       "provider": "Anthropic",
@@ -286,49 +385,145 @@
       "provider": "Anthropic",
       "model": "Claude Opus 4.5",
       "token_type": "input",
-      "price_per_1k": 0.0055
+      "price_per_1k": 0.005
     },
     {
       "provider": "Anthropic",
       "model": "Claude Opus 4.5",
       "token_type": "output",
-      "price_per_1k": 0.0275
+      "price_per_1k": 0.025
     },
     {
       "provider": "Anthropic",
       "model": "Claude Opus 4.6",
       "token_type": "input",
-      "price_per_1k": 0.0055
+      "price_per_1k": 0.005
     },
     {
       "provider": "Anthropic",
       "model": "Claude Opus 4.6",
       "token_type": "output",
-      "price_per_1k": 0.0275
+      "price_per_1k": 0.025
+    },
+    {
+      "provider": "Anthropic",
+      "model": "Claude Opus 4.7",
+      "token_type": "input",
+      "price_per_1k": 0.005
+    },
+    {
+      "provider": "Anthropic",
+      "model": "Claude Opus 4.7",
+      "token_type": "output",
+      "price_per_1k": 0.025
+    },
+    {
+      "provider": "Anthropic",
+      "model": "Claude Opus 4.8",
+      "token_type": "input",
+      "price_per_1k": 0.005
+    },
+    {
+      "provider": "Anthropic",
+      "model": "Claude Opus 4.8",
+      "token_type": "output",
+      "price_per_1k": 0.025
+    },
+    {
+      "provider": "Anthropic",
+      "model": "Claude Opus 5",
+      "token_type": "input",
+      "price_per_1k": 0.005
+    },
+    {
+      "provider": "Anthropic",
+      "model": "Claude Opus 5",
+      "token_type": "output",
+      "price_per_1k": 0.025
+    },
+    {
+      "provider": "Anthropic",
+      "model": "Claude Opus 5.5",
+      "token_type": "input",
+      "price_per_1k": 0.004
+    },
+    {
+      "provider": "Anthropic",
+      "model": "Claude Opus 5.5",
+      "token_type": "output",
+      "price_per_1k": 0.02
+    },
+    {
+      "provider": "Anthropic",
+      "model": "Claude Opus 5.6",
+      "token_type": "input",
+      "price_per_1k": 0.004
+    },
+    {
+      "provider": "Anthropic",
+      "model": "Claude Opus 5.6",
+      "token_type": "output",
+      "price_per_1k": 0.02
     },
     {
       "provider": "Anthropic",
       "model": "Claude Sonnet 4.5",
       "token_type": "input",
-      "price_per_1k": 0.0033
+      "price_per_1k": 0.003
     },
     {
       "provider": "Anthropic",
       "model": "Claude Sonnet 4.5",
       "token_type": "output",
-      "price_per_1k": 0.0165
+      "price_per_1k": 0.015
     },
     {
       "provider": "Anthropic",
       "model": "Claude Sonnet 4.6",
       "token_type": "input",
-      "price_per_1k": 0.0033
+      "price_per_1k": 0.003
     },
     {
       "provider": "Anthropic",
       "model": "Claude Sonnet 4.6",
       "token_type": "output",
-      "price_per_1k": 0.0165
+      "price_per_1k": 0.015
+    },
+    {
+      "provider": "Anthropic",
+      "model": "Claude Sonnet 5",
+      "token_type": "input",
+      "price_per_1k": 0.002
+    },
+    {
+      "provider": "Anthropic",
+      "model": "Claude Sonnet 5",
+      "token_type": "output",
+      "price_per_1k": 0.01
+    },
+    {
+      "provider": "Anthropic",
+      "model": "Claude Sonnet 5.5",
+      "token_type": "input",
+      "price_per_1k": 0.002
+    },
+    {
+      "provider": "Anthropic",
+      "model": "Claude Sonnet 5.5",
+      "token_type": "output",
+      "price_per_1k": 0.01
+    },
+    {
+      "provider": "Anthropic",
+      "model": "Claude Sonnet 5.6",
+      "token_type": "input",
+      "price_per_1k": 0.002
+    },
+    {
+      "provider": "Anthropic",
+      "model": "Claude Sonnet 5.6",
+      "token_type": "output",
+      "price_per_1k": 0.01
     },
     {
       "provider": "Cohere",
@@ -398,15 +593,27 @@
     },
     {
       "provider": "DeepSeek",
+      "model": "DeepSeek V3.1",
+      "token_type": "input",
+      "price_per_1k": 0.00058
+    },
+    {
+      "provider": "DeepSeek",
+      "model": "DeepSeek V3.1",
+      "token_type": "output",
+      "price_per_1k": 0.00168
+    },
+    {
+      "provider": "DeepSeek",
       "model": "DeepSeek v3.2",
       "token_type": "input",
-      "price_per_1k": 0.00031
+      "price_per_1k": 0.00062
     },
     {
       "provider": "DeepSeek",
       "model": "DeepSeek v3.2",
       "token_type": "output",
-      "price_per_1k": 0.000925
+      "price_per_1k": 0.00185
     },
     {
       "provider": "DeepSeek",
@@ -424,19 +631,19 @@
       "provider": "Google",
       "model": "Gemma 3 12B",
       "token_type": "input",
-      "price_per_1k": 0.00016
+      "price_per_1k": 9e-05
     },
     {
       "provider": "Google",
       "model": "Gemma 3 12B",
       "token_type": "output",
-      "price_per_1k": 0.00015
+      "price_per_1k": 0.00029
     },
     {
       "provider": "Google",
       "model": "Gemma 3 27B",
       "token_type": "input",
-      "price_per_1k": 0.00012
+      "price_per_1k": 0.00023
     },
     {
       "provider": "Google",
@@ -454,19 +661,43 @@
       "provider": "Google",
       "model": "Gemma 3 4B",
       "token_type": "output",
+      "price_per_1k": 8e-05
+    },
+    {
+      "provider": "Google",
+      "model": "google.gemma-4-26b-a4b",
+      "token_type": "input",
+      "price_per_1k": 0.00013
+    },
+    {
+      "provider": "Google",
+      "model": "google.gemma-4-26b-a4b",
+      "token_type": "output",
+      "price_per_1k": 0.0004
+    },
+    {
+      "provider": "Google",
+      "model": "google.gemma-4-31b",
+      "token_type": "input",
+      "price_per_1k": 0.00014
+    },
+    {
+      "provider": "Google",
+      "model": "google.gemma-4-31b",
+      "token_type": "output",
+      "price_per_1k": 0.0004
+    },
+    {
+      "provider": "Google",
+      "model": "google.gemma-4-e2b",
+      "token_type": "input",
       "price_per_1k": 4e-05
     },
     {
-      "provider": "Kimi AI",
-      "model": "Kimi K2 Thinking",
-      "token_type": "input",
-      "price_per_1k": 0.00105
-    },
-    {
-      "provider": "Kimi AI",
-      "model": "Kimi K2 Thinking",
+      "provider": "Google",
+      "model": "google.gemma-4-e2b",
       "token_type": "output",
-      "price_per_1k": 0.00125
+      "price_per_1k": 8e-05
     },
     {
       "provider": "Meta",
@@ -491,6 +722,18 @@
       "model": "Llama 3 8B",
       "token_type": "output",
       "price_per_1k": 0.0006
+    },
+    {
+      "provider": "Meta",
+      "model": "Llama 3.1 405B",
+      "token_type": "input",
+      "price_per_1k": 0.0024
+    },
+    {
+      "provider": "Meta",
+      "model": "Llama 3.1 405B",
+      "token_type": "output",
+      "price_per_1k": 0.0024
     },
     {
       "provider": "Meta",
@@ -652,61 +895,61 @@
       "provider": "Minimax AI",
       "model": "Minimax M2.1",
       "token_type": "input",
-      "price_per_1k": 0.00015
+      "price_per_1k": 0.0003
     },
     {
       "provider": "Minimax AI",
       "model": "Minimax M2.1",
       "token_type": "output",
-      "price_per_1k": 0.0006
+      "price_per_1k": 0.0012
     },
     {
       "provider": "Minimax AI",
       "model": "MiniMax M2.5",
       "token_type": "input",
-      "price_per_1k": 0.000525
+      "price_per_1k": 0.0003
     },
     {
       "provider": "Minimax AI",
       "model": "MiniMax M2.5",
       "token_type": "output",
-      "price_per_1k": 0.0006
+      "price_per_1k": 0.0012
     },
     {
       "provider": "Mistral",
       "model": "Magistral Small 1.2",
       "token_type": "input",
-      "price_per_1k": 0.00025
+      "price_per_1k": 0.0005
     },
     {
       "provider": "Mistral",
       "model": "Magistral Small 1.2",
       "token_type": "output",
-      "price_per_1k": 0.00263
+      "price_per_1k": 0.0015
     },
     {
       "provider": "Mistral",
       "model": "Ministral 14B 3.0",
+      "token_type": "input",
+      "price_per_1k": 0.0002
+    },
+    {
+      "provider": "Mistral",
+      "model": "Ministral 14B 3.0",
+      "token_type": "output",
+      "price_per_1k": 0.0002
+    },
+    {
+      "provider": "Mistral",
+      "model": "Ministral 3B 3.0",
       "token_type": "input",
       "price_per_1k": 0.0001
     },
     {
       "provider": "Mistral",
-      "model": "Ministral 14B 3.0",
-      "token_type": "output",
-      "price_per_1k": 0.00035
-    },
-    {
-      "provider": "Mistral",
-      "model": "Ministral 3B 3.0",
-      "token_type": "input",
-      "price_per_1k": 5e-05
-    },
-    {
-      "provider": "Mistral",
       "model": "Ministral 3B 3.0",
       "token_type": "output",
-      "price_per_1k": 0.00017
+      "price_per_1k": 0.0001
     },
     {
       "provider": "Mistral",
@@ -718,7 +961,7 @@
       "provider": "Mistral",
       "model": "Ministral 8B 3.0",
       "token_type": "output",
-      "price_per_1k": 7e-05
+      "price_per_1k": 0.00015
     },
     {
       "provider": "Mistral",
@@ -746,15 +989,27 @@
     },
     {
       "provider": "Mistral",
+      "model": "Mistral Large 2407",
+      "token_type": "input",
+      "price_per_1k": 0.002
+    },
+    {
+      "provider": "Mistral",
+      "model": "Mistral Large 2407",
+      "token_type": "output",
+      "price_per_1k": 0.006
+    },
+    {
+      "provider": "Mistral",
       "model": "Mistral Large 3",
       "token_type": "input",
-      "price_per_1k": 0.00025
+      "price_per_1k": 0.0005
     },
     {
       "provider": "Mistral",
       "model": "Mistral Large 3",
       "token_type": "output",
-      "price_per_1k": 0.00075
+      "price_per_1k": 0.0015
     },
     {
       "provider": "Mistral",
@@ -796,7 +1051,7 @@
       "provider": "Mistral",
       "model": "Voxtral Mini 1.0",
       "token_type": "input",
-      "price_per_1k": 2e-05
+      "price_per_1k": 4e-05
     },
     {
       "provider": "Mistral",
@@ -808,25 +1063,37 @@
       "provider": "Mistral",
       "model": "Voxtral Small 1.0",
       "token_type": "input",
-      "price_per_1k": 5e-05
+      "price_per_1k": 0.0001
     },
     {
       "provider": "Mistral",
       "model": "Voxtral Small 1.0",
       "token_type": "output",
-      "price_per_1k": 0.00052
+      "price_per_1k": 0.0003
     },
     {
       "provider": "Mistral AI",
       "model": "Devstral",
       "token_type": "input",
-      "price_per_1k": 0.0007
+      "price_per_1k": 0.0004
     },
     {
       "provider": "Mistral AI",
       "model": "Devstral",
       "token_type": "output",
       "price_per_1k": 0.002
+    },
+    {
+      "provider": "Moonshot AI",
+      "model": "Kimi K2 Thinking",
+      "token_type": "input",
+      "price_per_1k": 0.0006
+    },
+    {
+      "provider": "Moonshot AI",
+      "model": "Kimi K2 Thinking",
+      "token_type": "output",
+      "price_per_1k": 0.0025
     },
     {
       "provider": "Moonshot AI",
@@ -838,7 +1105,19 @@
       "provider": "Moonshot AI",
       "model": "Kimi K2.5",
       "token_type": "output",
-      "price_per_1k": 0.0015
+      "price_per_1k": 0.003
+    },
+    {
+      "provider": "Moonshot AI",
+      "model": "Kimi K3",
+      "token_type": "input",
+      "price_per_1k": 0.003
+    },
+    {
+      "provider": "Moonshot AI",
+      "model": "Kimi K3",
+      "token_type": "output",
+      "price_per_1k": 0.015
     },
     {
       "provider": "Nvidia",
@@ -856,13 +1135,13 @@
       "provider": "Nvidia",
       "model": "NVIDIA Nemotron 3 Super 120B A12B",
       "token_type": "input",
-      "price_per_1k": 0.0002625
+      "price_per_1k": 0.00015
     },
     {
       "provider": "Nvidia",
       "model": "NVIDIA Nemotron 3 Super 120B A12B",
       "token_type": "output",
-      "price_per_1k": 0.000325
+      "price_per_1k": 0.00065
     },
     {
       "provider": "Nvidia",
@@ -880,19 +1159,19 @@
       "provider": "Nvidia",
       "model": "NVIDIA Nemotron Nano 2 VL",
       "token_type": "input",
-      "price_per_1k": 0.00035
+      "price_per_1k": 0.0002
     },
     {
       "provider": "Nvidia",
       "model": "NVIDIA Nemotron Nano 2 VL",
       "token_type": "output",
-      "price_per_1k": 0.0003
+      "price_per_1k": 0.0006
     },
     {
       "provider": "OpenAI",
       "model": "GPT OSS Safeguard 120B",
       "token_type": "input",
-      "price_per_1k": 7e-05
+      "price_per_1k": 0.00015
     },
     {
       "provider": "OpenAI",
@@ -904,7 +1183,7 @@
       "provider": "OpenAI",
       "model": "GPT OSS Safeguard 20B",
       "token_type": "input",
-      "price_per_1k": 3e-05
+      "price_per_1k": 7e-05
     },
     {
       "provider": "OpenAI",
@@ -928,61 +1207,313 @@
       "provider": "OpenAI",
       "model": "gpt-oss-20b",
       "token_type": "input",
-      "price_per_1k": 0.0001225
+      "price_per_1k": 7e-05
     },
     {
       "provider": "OpenAI",
       "model": "gpt-oss-20b",
       "token_type": "output",
+      "price_per_1k": 0.0003
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI Daybreak Blue: GPT-5.6 Sol",
+      "token_type": "input",
+      "price_per_1k": 0.005
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI Daybreak Blue: GPT-5.6 Sol",
+      "token_type": "output",
+      "price_per_1k": 0.03
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI Daybreak Blue: GPT-6 Luna",
+      "token_type": "input",
+      "price_per_1k": 0.0001
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI Daybreak Blue: GPT-6 Luna",
+      "token_type": "output",
+      "price_per_1k": 0.0005
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI Daybreak Blue: GPT-6 Sol",
+      "token_type": "input",
+      "price_per_1k": 0.002
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI Daybreak Blue: GPT-6 Sol",
+      "token_type": "output",
+      "price_per_1k": 0.01
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI Daybreak Red: GPT-5.6 Cyber",
+      "token_type": "input",
+      "price_per_1k": 0.0125
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI Daybreak Red: GPT-5.6 Cyber",
+      "token_type": "output",
+      "price_per_1k": 0.075
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI Daybreak Red: GPT-6 Cyber",
+      "token_type": "input",
+      "price_per_1k": 0.02
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI Daybreak Red: GPT-6 Cyber",
+      "token_type": "output",
+      "price_per_1k": 0.1
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI Daybreak Red: GPT-6.2 Cyber",
+      "token_type": "input",
+      "price_per_1k": 0.04
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI Daybreak Red: GPT-6.2 Cyber",
+      "token_type": "output",
+      "price_per_1k": 0.2
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI GPT-5.4",
+      "token_type": "input",
+      "price_per_1k": 0.00275
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI GPT-5.4",
+      "token_type": "output",
+      "price_per_1k": 0.0165
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI GPT-5.5",
+      "token_type": "input",
+      "price_per_1k": 0.0055
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI GPT-5.5",
+      "token_type": "output",
+      "price_per_1k": 0.033
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI GPT-5.6 Luna",
+      "token_type": "input",
+      "price_per_1k": 0.0002
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI GPT-5.6 Luna",
+      "token_type": "output",
+      "price_per_1k": 0.0012
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI GPT-5.6 Sol",
+      "token_type": "input",
+      "price_per_1k": 0.005
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI GPT-5.6 Sol",
+      "token_type": "output",
+      "price_per_1k": 0.03
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI GPT-5.6 Terra",
+      "token_type": "input",
+      "price_per_1k": 0.002
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI GPT-5.6 Terra",
+      "token_type": "output",
+      "price_per_1k": 0.012
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI GPT-6 Astra",
+      "token_type": "input",
+      "price_per_1k": 0.01
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI GPT-6 Astra",
+      "token_type": "output",
+      "price_per_1k": 0.05
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI GPT-6 Luna",
+      "token_type": "input",
+      "price_per_1k": 0.0001
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI GPT-6 Luna",
+      "token_type": "output",
+      "price_per_1k": 0.0005
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI GPT-6 Sol",
+      "token_type": "input",
+      "price_per_1k": 0.002
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI GPT-6 Sol",
+      "token_type": "output",
+      "price_per_1k": 0.01
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI GPT-6.1 Sol",
+      "token_type": "input",
+      "price_per_1k": 0.002
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI GPT-6.1 Sol",
+      "token_type": "output",
+      "price_per_1k": 0.01
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI GPT-6.1 Terra",
+      "token_type": "input",
+      "price_per_1k": 0.001
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI GPT-6.1 Terra",
+      "token_type": "output",
+      "price_per_1k": 0.005
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI GPT-6.2 Astra",
+      "token_type": "input",
+      "price_per_1k": 0.008
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI GPT-6.2 Astra",
+      "token_type": "output",
+      "price_per_1k": 0.04
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI GPT-6.2 Sol",
+      "token_type": "input",
+      "price_per_1k": 0.002
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI GPT-6.2 Sol",
+      "token_type": "output",
+      "price_per_1k": 0.01
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI GPT-6.3 Astra",
+      "token_type": "input",
+      "price_per_1k": 0.008
+    },
+    {
+      "provider": "OpenAI",
+      "model": "OpenAI GPT-6.3 Astra",
+      "token_type": "output",
+      "price_per_1k": 0.04
+    },
+    {
+      "provider": "Qwen",
+      "model": "Qwen3 235B A22B 2507",
+      "token_type": "input",
+      "price_per_1k": 0.00022
+    },
+    {
+      "provider": "Qwen",
+      "model": "Qwen3 235B A22B 2507",
+      "token_type": "output",
+      "price_per_1k": 0.00088
+    },
+    {
+      "provider": "Qwen",
+      "model": "Qwen3 32B",
+      "token_type": "input",
       "price_per_1k": 0.00015
     },
     {
       "provider": "Qwen",
       "model": "Qwen3 32B",
-      "token_type": "input",
-      "price_per_1k": 0.0002625
-    },
-    {
-      "provider": "Qwen",
-      "model": "Qwen3 32B",
-      "token_type": "output",
-      "price_per_1k": 0.00105
-    },
-    {
-      "provider": "Qwen",
-      "model": "Qwen3 Coder 30B A3B",
-      "token_type": "input",
-      "price_per_1k": 0.0002625
-    },
-    {
-      "provider": "Qwen",
-      "model": "Qwen3 Coder 30B A3B",
-      "token_type": "output",
-      "price_per_1k": 0.00105
-    },
-    {
-      "provider": "Qwen",
-      "model": "Qwen3 Coder Next",
-      "token_type": "input",
-      "price_per_1k": 0.00025
-    },
-    {
-      "provider": "Qwen",
-      "model": "Qwen3 Coder Next",
-      "token_type": "output",
-      "price_per_1k": 0.0021
-    },
-    {
-      "provider": "Qwen",
-      "model": "Qwen3 Next 80B A3B",
-      "token_type": "input",
-      "price_per_1k": 7e-05
-    },
-    {
-      "provider": "Qwen",
-      "model": "Qwen3 Next 80B A3B",
       "token_type": "output",
       "price_per_1k": 0.0006
+    },
+    {
+      "provider": "Qwen",
+      "model": "Qwen3 Coder 30B A3B",
+      "token_type": "input",
+      "price_per_1k": 0.00015
+    },
+    {
+      "provider": "Qwen",
+      "model": "Qwen3 Coder 30B A3B",
+      "token_type": "output",
+      "price_per_1k": 0.0006
+    },
+    {
+      "provider": "Qwen",
+      "model": "Qwen3 Coder 480B A35B",
+      "token_type": "input",
+      "price_per_1k": 0.00045
+    },
+    {
+      "provider": "Qwen",
+      "model": "Qwen3 Coder 480B A35B",
+      "token_type": "output",
+      "price_per_1k": 0.0018
+    },
+    {
+      "provider": "Qwen",
+      "model": "Qwen3 Coder Next",
+      "token_type": "input",
+      "price_per_1k": 0.0005
+    },
+    {
+      "provider": "Qwen",
+      "model": "Qwen3 Coder Next",
+      "token_type": "output",
+      "price_per_1k": 0.0012
+    },
+    {
+      "provider": "Qwen",
+      "model": "Qwen3 Next 80B A3B",
+      "token_type": "input",
+      "price_per_1k": 0.00014
+    },
+    {
+      "provider": "Qwen",
+      "model": "Qwen3 Next 80B A3B",
+      "token_type": "output",
+      "price_per_1k": 0.0012
     },
     {
       "provider": "Qwen",
@@ -994,11 +1525,17 @@
       "provider": "Qwen",
       "model": "Qwen3 VL 235B A22B",
       "token_type": "output",
-      "price_per_1k": 0.00133
+      "price_per_1k": 0.00266
     },
     {
       "provider": "TwelveLabs",
       "model": "TwelveLabs Pegasus 1.2",
+      "token_type": "output",
+      "price_per_1k": 0.0075
+    },
+    {
+      "provider": "TwelveLabs",
+      "model": "TwelveLabs Pegasus 1.5",
       "token_type": "output",
       "price_per_1k": 0.0075
     },
@@ -1030,19 +1567,55 @@
       "provider": "Writer",
       "model": "Writer Palmyra Vision 7B",
       "token_type": "input",
-      "price_per_1k": 0.0002625
+      "price_per_1k": 0.00015
     },
     {
       "provider": "Writer",
       "model": "Writer Palmyra Vision 7B",
       "token_type": "output",
-      "price_per_1k": 0.0003
+      "price_per_1k": 0.0006
+    },
+    {
+      "provider": "xAI",
+      "model": "Grok 4.7",
+      "token_type": "input",
+      "price_per_1k": 0.002
+    },
+    {
+      "provider": "xAI",
+      "model": "Grok 4.7",
+      "token_type": "output",
+      "price_per_1k": 0.006
+    },
+    {
+      "provider": "xAI",
+      "model": "xai.grok-4.3",
+      "token_type": "input",
+      "price_per_1k": 0.00125
+    },
+    {
+      "provider": "xAI",
+      "model": "xai.grok-4.3",
+      "token_type": "output",
+      "price_per_1k": 0.0025
+    },
+    {
+      "provider": "xAI",
+      "model": "xai.grok-4.6",
+      "token_type": "input",
+      "price_per_1k": 0.002
+    },
+    {
+      "provider": "xAI",
+      "model": "xai.grok-4.6",
+      "token_type": "output",
+      "price_per_1k": 0.006
     },
     {
       "provider": "Z AI",
       "model": "GLM 4.7",
       "token_type": "input",
-      "price_per_1k": 0.0003
+      "price_per_1k": 0.0006
     },
     {
       "provider": "Z AI",
@@ -1060,7 +1633,7 @@
       "provider": "Z AI",
       "model": "GLM 4.7 Flash",
       "token_type": "output",
-      "price_per_1k": 0.0007
+      "price_per_1k": 0.0004
     },
     {
       "provider": "Z AI",
@@ -1072,7 +1645,7 @@
       "provider": "Z AI",
       "model": "GLM 5",
       "token_type": "output",
-      "price_per_1k": 0.0016
+      "price_per_1k": 0.0032
     }
   ]
 }

@@ -27,8 +27,8 @@ PRICING_URL = (
 )
 
 # Global foundation-models endpoint – covers all Anthropic Claude models
-# (including newer 4.x versions) and other providers with complete
-# input + output per-1M-token pricing.
+# (including 4.x and 5.x generations), OpenAI GPT-5/6 models, and other
+# providers with complete input + output per-1M-token pricing.
 FOUNDATION_MODELS_URL = (
     "https://pricing.us-east-1.amazonaws.com"
     "/offers/v1.0/aws/AmazonBedrockFoundationModels/current/index.json"
@@ -106,27 +106,67 @@ def fetch_foundation_model_pricing() -> dict:
         return json.load(resp)
 
 
+def _classify_foundation_model_usagetype(usagetype: str) -> tuple[str, int] | None:
+    """Classify a foundation-model ``usagetype`` into ``(token_type, tier_rank)``.
+
+    Returns ``(token_type, tier_rank)`` where ``token_type`` is ``'input'`` or
+    ``'output'`` and ``tier_rank`` is ``0`` for Global Standard or ``1`` for
+    Regional Standard.  Returns ``None`` for non-standard SKUs (Batch, Cache,
+    Long Context, Ultrafast, LatencyOptimized, Reserved, non-token modalities).
+
+    Supports both legacy PascalCase/camelCase patterns (e.g.
+    ``USE1_InputTokenCount_Global-Units``, ``USE1_InputTokenCount-Units``,
+    ``USE1_outputTokenCount_Global-Units``) and newer snake_case patterns
+    (e.g. ``USE1_input_tokens_global_standard-Units``,
+    ``USE1_input_tokens_standard-Units``).
+    """
+    suffix = usagetype.split(":")[-1] if ":" in usagetype else ""
+    if not suffix:
+        return None
+
+    # Newer snake_case pattern (Claude 4.7+/5.x, OpenAI GPT-5/6, etc.)
+    m = re.match(
+        r"^[A-Z0-9]+_(input|output)_tokens_(global_)?standard-Units$",
+        suffix,
+    )
+    if m:
+        tok_type = m.group(1)
+        tier_rank = 0 if m.group(2) else 1
+        return tok_type, tier_rank
+
+    # Legacy PascalCase / camelCase pattern (Claude 4.1-4.6, Cohere, AI21, etc.)
+    m = re.match(
+        r"^[A-Z0-9]+_(Input|Output|input|output)TokenCount(_Global)?-Units$",
+        suffix,
+    )
+    if m:
+        tok_type = m.group(1).lower()
+        tier_rank = 0 if m.group(2) else 1
+        return tok_type, tier_rank
+
+    return None
+
+
 def parse_foundation_model_rows(data: dict) -> list[dict]:
     """Extract per-model input/output token prices from foundation-model data.
 
     Prices in the ``AmazonBedrockFoundationModels`` endpoint are expressed in
-    USD per **1 million** tokens, so they are divided by 1 000 to yield the
-    per-1K-token value that the rest of the pipeline uses.
+    USD per **1 million** tokens, so they are converted to the per-1K-token
+    value that the rest of the pipeline uses.
 
     Only *standard* on-demand pricing entries are returned – entries with
-    modifiers such as *Global* (cross-region), *LCtx* (long context), *Batch*,
-    *LatencyOptimized*, *Cache*, and *Reserved* are skipped.  This keeps the
-    table focused on the baseline per-token cost.
+    modifiers such as *LCtx* / *long_ctx* (long context), *Batch*, *Ultrafast*,
+    *LatencyOptimized*, *Cache*, and *Reserved* are skipped.
 
-    Because the same model often appears across multiple regions, the function
-    iterates over FOUNDATION_MODEL_REGIONS in order and takes the first price
-    found for each (provider, model, token_type) triple.
+    **Global Standard** pricing is preferred whenever available, falling back
+    to **Regional Standard** pricing.  Across regions, earlier entries in
+    ``FOUNDATION_MODEL_REGIONS`` take precedence.
     """
     products = data.get("products", {})
     on_demand_terms = data.get("terms", {}).get("OnDemand", {})
 
-    rows: list[dict] = []
-    seen: set[tuple[str, str, str]] = set()
+    # Map (provider, model_name, tok_type) -> (priority_tuple, row)
+    best: dict[tuple[str, str, str], tuple[tuple[int, int], dict]] = {}
 
     # Build a quick lookup: region → list of (sku, attrs)
     by_region: dict[str, list[tuple[str, dict]]] = {}
@@ -135,18 +175,15 @@ def parse_foundation_model_rows(data: dict) -> list[dict]:
         region = attrs.get("regionCode", "")
         by_region.setdefault(region, []).append((sku, attrs))
 
-    for region in FOUNDATION_MODEL_REGIONS:
+    for region_rank, region in enumerate(FOUNDATION_MODEL_REGIONS):
         for sku, attrs in by_region.get(region, []):
             servicename = attrs.get("servicename", "")
             usagetype = attrs.get("usagetype", "")
 
-            # usagetype format: "USE1-MP:USE1_InputTokenCount-Units"
-            # Extract the part after ":" to check for standard patterns.
-            suffix = usagetype.split(":")[-1] if ":" in usagetype else ""
-            if not re.match(r"^[A-Z0-9]+_(Input|Output)TokenCount-Units$", suffix):
+            classified = _classify_foundation_model_usagetype(usagetype)
+            if classified is None:
                 continue
-
-            tok_type = "input" if "_Input" in suffix else "output"
+            tok_type, tier_rank = classified
 
             # Strip the "(Amazon Bedrock Edition)" tag from the service name
             # to get a clean model name.
@@ -156,10 +193,14 @@ def parse_foundation_model_rows(data: dict) -> list[dict]:
             if not model_name:
                 continue
 
-            provider = _infer_provider(model_name)
-
+            provider = _normalize_provider(
+                attrs.get("provider") or _infer_provider(model_name)
+            )
             key = (provider, model_name, tok_type)
-            if key in seen:
+            priority = (tier_rank, region_rank)
+
+            existing = best.get(key)
+            if existing is not None and existing[0] <= priority:
                 continue
 
             term = on_demand_terms.get(sku, {})
@@ -168,19 +209,30 @@ def parse_foundation_model_rows(data: dict) -> list[dict]:
                     price_str = dim.get("pricePerUnit", {}).get("USD", "")
                     if not price_str:
                         continue
-                    # Prices here are per 1M tokens; convert to per 1K.
-                    price_per_1k = float(price_str) / 1_000.0
-                    seen.add(key)
-                    rows.append(
+                    unit = dim.get("unit", "")
+                    unit_multiplier = _price_unit_to_per_1k_multiplier(unit)
+                    if unit_multiplier is not None:
+                        price_per_1k = float(price_str) * unit_multiplier
+                    else:
+                        # Prices in this endpoint default to USD per 1M tokens
+                        # (e.g. unit == "Units").
+                        price_per_1k = float(price_str) / 1_000.0
+
+                    best[key] = (
+                        priority,
                         {
                             "provider": provider,
                             "model": model_name,
                             "token_type": tok_type,
                             "price_per_1k": price_per_1k,
-                        }
+                        },
                     )
+                    break
+                else:
+                    continue
+                break
 
-    return rows
+    return [row for _, row in best.values()]
 
 
 def _token_type(*hints: str) -> str:
@@ -227,13 +279,54 @@ def _price_unit_to_per_1k_multiplier(unit: str) -> float | None:
     return 1_000 / amount
 
 
+PROVIDER_ALIASES = {
+    "Kimi AI": "Moonshot AI",
+}
+
+
+def _normalize_provider(provider: str) -> str:
+    """Normalize provider aliases used inconsistently across AWS SKUs."""
+    return PROVIDER_ALIASES.get(provider, provider)
+
+
 def _infer_provider(model_name: str) -> str:
     """Return a provider name inferred from the model name when not listed explicitly."""
     name = model_name.lower()
-    if "nova" in name or "titan" in name:
+    if "nova" in name or "titan" in name or "ergo" in name:
         return "Amazon"
     if "claude" in name:
         return "Anthropic"
+    if "openai" in name or "gpt" in name:
+        return "OpenAI"
+    if "xai" in name or "grok" in name:
+        return "xAI"
+    if "gemma" in name:
+        return "Google"
+    if "deepseek" in name:
+        return "DeepSeek"
+    if "qwen" in name:
+        return "Qwen"
+    if "kimi" in name:
+        return "Moonshot AI"
+    if any(
+        k in name
+        for k in (
+            "mistral",
+            "mixtral",
+            "ministral",
+            "pixtral",
+            "voxtral",
+            "magistral",
+            "devstral",
+        )
+    ):
+        return "Mistral"
+    if "nemotron" in name:
+        return "Nvidia"
+    if "minimax" in name:
+        return "Minimax AI"
+    if "glm" in name:
+        return "Z AI"
     if "cohere" in name or "command" in name:
         return "Cohere"
     if "llama" in name:
@@ -249,26 +342,100 @@ def _infer_provider(model_name: str) -> str:
     return "Unknown"
 
 
+def _is_non_standard_modifier(
+    feature_l: str, inf_l: str, ut_l: str, tier_l: str
+) -> bool:
+    """Return True if the SKU represents a non-standard tier or pricing modifier.
+
+    Excludes cache read/write, batch, flex, priority, ultrafast, reserved,
+    long-context, and custom-model SKUs so only standard on-demand token
+    rates are kept.
+    """
+    if "cache" in inf_l or "cache" in ut_l:
+        return True
+    if (
+        "batch" in feature_l
+        or "batch" in tier_l
+        or "batch" in inf_l
+        or re.search(r"[-_]batch(?:$|[-_])", ut_l)
+    ):
+        return True
+    for modifier in ("flex", "priority", "ultrafast", "reserved"):
+        if (
+            modifier in tier_l
+            or modifier in inf_l
+            or re.search(rf"[-_]{modifier}(?:$|[-_])", ut_l)
+        ):
+            return True
+    if (
+        "long context" in inf_l
+        or re.search(r"[-_](?:lctx|long[-_]ctx)(?:$|[-_])", ut_l)
+        or "custom-model" in ut_l
+        or "customization" in ut_l
+    ):
+        return True
+    return False
+
+
+def _is_non_text_modality(inf_l: str, ut_l: str) -> bool:
+    """Return True if the SKU is specifically for speech/audio/video/image tokens."""
+    for mod in ("speech", "audio", "video", "image"):
+        if mod in inf_l:
+            return True
+    return bool(
+        re.search(
+            r"[-_](?:speech|audio|video)[-_]|[-_]image[-_]token",
+            ut_l,
+        )
+    )
+
+
 def parse_token_prices(items: list[dict]) -> list[dict]:
-    """Extract per-model input/output token prices from raw price items."""
-    rows: list[dict] = []
+    """Extract per-model input/output token prices from raw price items.
+
+    Captures standard on-demand token pricing across all three AWS regional
+    schemas:
+    1. Legacy/standard ``On-demand Inference`` SKUs.
+    2. Newer Project Mantle SKUs keyed by ``service_tier`` (``standard`` /
+       ``global-standard``) without a ``feature`` attribute.
+    3. Cross-region global standard SKUs (e.g. Nova 2.0 ``cross-region-global``)
+       without ``feature`` or ``service_tier``.
+
+    Non-standard modifiers (cache, batch, flex, priority, ultrafast, reserved,
+    long-context, custom-model) are excluded.  When multiple standard SKUs
+    exist for the same ``(provider, model, token_type)``, text tokens are
+    preferred over non-text modalities, and **Global Standard** pricing is
+    preferred over Regional Standard pricing.
+    """
+    # Map (provider, model, token_type) -> (priority_tuple, row)
+    best: dict[tuple[str, str, str], tuple[tuple[int, int], dict]] = {}
 
     for item in items:
         attrs = item.get("product", {}).get("attributes", {})
-        feature = attrs.get("feature", "")
+        feature = (attrs.get("feature") or "").strip()
+        inference_type = (attrs.get("inferenceType") or "").strip()
+        usagetype = (attrs.get("usagetype") or "").strip()
+        service_tier = (attrs.get("service_tier") or "").strip()
 
-        # Keep only on-demand inference entries
-        inference_type = attrs.get("inferenceType", "")
-        usagetype = attrs.get("usagetype", "")
+        feature_l = feature.lower()
+        inf_l = inference_type.lower()
+        ut_l = usagetype.lower()
+        tier_l = service_tier.lower()
+
         is_on_demand = (
-            "on-demand" in feature.lower()
-            or "on demand" in feature.lower()
-            or "on-demand" in inference_type.lower()
-            or "on demand" in inference_type.lower()
-            or "on-demand" in usagetype.lower()
-            or "on demand" in usagetype.lower()
+            "on-demand" in feature_l
+            or "on demand" in feature_l
+            or "on-demand" in inf_l
+            or "on demand" in inf_l
+            or "on-demand" in ut_l
+            or "on demand" in ut_l
+            or tier_l in {"standard", "global-standard"}
+            or (not feature_l and not tier_l and "cross-region-global" in ut_l)
         )
         if not is_on_demand:
+            continue
+
+        if _is_non_standard_modifier(feature_l, inf_l, ut_l, tier_l):
             continue
 
         model = (
@@ -278,11 +445,19 @@ def parse_token_prices(items: list[dict]) -> list[dict]:
             or attrs.get("titanModel")
             or "Unknown"
         )
-        provider = attrs.get("provider") or _infer_provider(model)
+        provider = _normalize_provider(
+            attrs.get("provider") or _infer_provider(model)
+        )
 
-        # Skip cache read/write entries – they use a different pricing unit
-        if "cache" in inference_type.lower():
-            continue
+        is_global = (
+            tier_l == "global-standard"
+            or "global" in inf_l
+            or "cross-region-global" in ut_l
+            or bool(re.search(r"[-_]global(?:$|[-_])", ut_l))
+        )
+        tier_rank = 0 if is_global else 1
+        modality_rank = 1 if _is_non_text_modality(inf_l, ut_l) else 0
+        priority = (modality_rank, tier_rank)
 
         for term_type in item.get("terms", {}).values():
             for term in term_type.values():
@@ -300,16 +475,22 @@ def parse_token_prices(items: list[dict]) -> list[dict]:
                         inference_type, usagetype, description
                     )
 
-                    rows.append(
+                    key = (provider, model, token_type)
+                    existing = best.get(key)
+                    if existing is not None and existing[0] <= priority:
+                        continue
+
+                    best[key] = (
+                        priority,
                         {
                             "provider": provider,
                             "model": model,
                             "token_type": token_type,
                             "price_per_1k": float(price_usd) * unit_multiplier,
-                        }
+                        },
                     )
 
-    return rows
+    return [row for _, row in best.values()]
 
 
 def build_table(rows: list[dict]) -> str:
@@ -368,7 +549,8 @@ def update_readme(table_md: str, regions: "str | list[str]") -> None:
         f"enabling the Chat Completions and Responses APIs with models such as "
         f"`openai.gpt-oss-20b` and `openai.gpt-oss-120b`. "
         f"See the [bedrock-mantle docs](https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-mantle.html) "
-        f"for details.\n\n"
+        f"for details. Prices reflect **Global Standard** on-demand rates where "
+        f"available (falling back to Regional Standard).\n\n"
         f"{table_md}\n"
         f"{TABLE_END}"
     )
@@ -428,10 +610,11 @@ def main():
     all_rows: list[dict] = []
     seen: set[tuple[str, str, str]] = set()  # (provider, model, token_type)
 
-    # ── Step 1: Foundation-models endpoint (Anthropic 4.x and other providers) ──
+    # ── Step 1: Foundation-models endpoint (Anthropic, OpenAI, and other providers) ──
     # This global endpoint has complete input+output pricing for all Claude
-    # generations (including 4.5, 4.6) and several other providers that are
-    # absent or incomplete in the per-region AmazonBedrock endpoint.
+    # generations (including 4.x and 5.x), OpenAI GPT-5/6 models, and several
+    # other providers that are absent or incomplete in the per-region
+    # AmazonBedrock endpoint.
     print("Fetching AWS Bedrock Foundation Models pricing (global) …")
     try:
         fm_data = fetch_foundation_model_pricing()
