@@ -1,13 +1,10 @@
 {
-  "last_updated": "2026-03-03T21:56:13Z",
+  "last_updated": "2026-12-26T03:14:59Z",
   "regions": [
     "us-east-1",
-    "us-west-2",
-    "eu-west-1",
-    "ap-northeast-1",
     "ap-southeast-2"
   ],
-  "model_count": 106,
+  "model_count": 93,
   "rows": [
     {
       "provider": "AI21 Labs",
@@ -107,6 +104,18 @@
     },
     {
       "provider": "Amazon",
+      "model": "Nova 2.5 Sonic",
+      "token_type": "input",
+      "price_per_1k": 0.003
+    },
+    {
+      "provider": "Amazon",
+      "model": "Nova 2.5 Sonic",
+      "token_type": "output",
+      "price_per_1k": 0.00275
+    },
+    {
+      "provider": "Amazon",
       "model": "Nova Lite",
       "token_type": "input",
       "price_per_1k": 6e-05
@@ -128,6 +137,12 @@
       "model": "Nova Micro",
       "token_type": "output",
       "price_per_1k": 0.00014
+    },
+    {
+      "provider": "Amazon",
+      "model": "Nova MME",
+      "token_type": "input",
+      "price_per_1k": 0.000135
     },
     {
       "provider": "Amazon",
@@ -245,114 +260,6 @@
     },
     {
       "provider": "Anthropic",
-      "model": "Claude",
-      "token_type": "input",
-      "price_per_1k": 0.008
-    },
-    {
-      "provider": "Anthropic",
-      "model": "Claude",
-      "token_type": "output",
-      "price_per_1k": 0.024
-    },
-    {
-      "provider": "Anthropic",
-      "model": "Claude (100K)",
-      "token_type": "input",
-      "price_per_1k": 0.02204
-    },
-    {
-      "provider": "Anthropic",
-      "model": "Claude (100K)",
-      "token_type": "output",
-      "price_per_1k": 0.06536
-    },
-    {
-      "provider": "Anthropic",
-      "model": "Claude 3 Haiku",
-      "token_type": "input",
-      "price_per_1k": 0.00025
-    },
-    {
-      "provider": "Anthropic",
-      "model": "Claude 3 Haiku",
-      "token_type": "output",
-      "price_per_1k": 0.00125
-    },
-    {
-      "provider": "Anthropic",
-      "model": "Claude 3 Opus",
-      "token_type": "input",
-      "price_per_1k": 0.015
-    },
-    {
-      "provider": "Anthropic",
-      "model": "Claude 3 Opus",
-      "token_type": "output",
-      "price_per_1k": 0.075
-    },
-    {
-      "provider": "Anthropic",
-      "model": "Claude 3 Sonnet",
-      "token_type": "input",
-      "price_per_1k": 0.003
-    },
-    {
-      "provider": "Anthropic",
-      "model": "Claude 3 Sonnet",
-      "token_type": "output",
-      "price_per_1k": 0.015
-    },
-    {
-      "provider": "Anthropic",
-      "model": "Claude 3.5 Haiku",
-      "token_type": "input",
-      "price_per_1k": 0.0008
-    },
-    {
-      "provider": "Anthropic",
-      "model": "Claude 3.5 Haiku",
-      "token_type": "output",
-      "price_per_1k": 0.004
-    },
-    {
-      "provider": "Anthropic",
-      "model": "Claude 3.5 Sonnet",
-      "token_type": "input",
-      "price_per_1k": 0.003
-    },
-    {
-      "provider": "Anthropic",
-      "model": "Claude 3.5 Sonnet",
-      "token_type": "output",
-      "price_per_1k": 0.015
-    },
-    {
-      "provider": "Anthropic",
-      "model": "Claude 3.5 Sonnet v2",
-      "token_type": "input",
-      "price_per_1k": 0.003
-    },
-    {
-      "provider": "Anthropic",
-      "model": "Claude 3.5 Sonnet v2",
-      "token_type": "output",
-      "price_per_1k": 0.015
-    },
-    {
-      "provider": "Anthropic",
-      "model": "Claude 3.7 Sonnet",
-      "token_type": "input",
-      "price_per_1k": 0.003
-    },
-    {
-      "provider": "Anthropic",
-      "model": "Claude 3.7 Sonnet",
-      "token_type": "output",
-      "price_per_1k": 0.015
-    },
-    {
-      "provider": "Anthropic",
       "model": "Claude Haiku 4.5",
       "token_type": "input",
       "price_per_1k": 0.0011
@@ -365,42 +272,6 @@
     },
     {
       "provider": "Anthropic",
-      "model": "Claude Instant",
-      "token_type": "input",
-      "price_per_1k": 0.0008
-    },
-    {
-      "provider": "Anthropic",
-      "model": "Claude Instant",
-      "token_type": "output",
-      "price_per_1k": 0.0024
-    },
-    {
-      "provider": "Anthropic",
-      "model": "Claude Instant (100K)",
-      "token_type": "input",
-      "price_per_1k": 0.00326
-    },
-    {
-      "provider": "Anthropic",
-      "model": "Claude Instant (100K)",
-      "token_type": "output",
-      "price_per_1k": 0.01102
-    },
-    {
-      "provider": "Anthropic",
-      "model": "Claude Opus 4",
-      "token_type": "input",
-      "price_per_1k": 0.015
-    },
-    {
-      "provider": "Anthropic",
-      "model": "Claude Opus 4",
-      "token_type": "output",
-      "price_per_1k": 0.075
-    },
-    {
-      "provider": "Anthropic",
       "model": "Claude Opus 4.1",
       "token_type": "input",
       "price_per_1k": 0.015
@@ -434,18 +305,6 @@
       "model": "Claude Opus 4.6",
       "token_type": "output",
       "price_per_1k": 0.0275
-    },
-    {
-      "provider": "Anthropic",
-      "model": "Claude Sonnet 4",
-      "token_type": "input",
-      "price_per_1k": 0.003
-    },
-    {
-      "provider": "Anthropic",
-      "model": "Claude Sonnet 4",
-      "token_type": "output",
-      "price_per_1k": 0.015
     },
     {
       "provider": "Anthropic",
@@ -536,18 +395,6 @@
       "model": "Cohere Generate Model - Command-Light",
       "token_type": "output",
       "price_per_1k": 0.0006
-    },
-    {
-      "provider": "DeepSeek",
-      "model": "DeepSeek V3.1",
-      "token_type": "input",
-      "price_per_1k": 0.001015
-    },
-    {
-      "provider": "DeepSeek",
-      "model": "DeepSeek V3.1",
-      "token_type": "output",
-      "price_per_1k": 0.00084
     },
     {
       "provider": "DeepSeek",
@@ -647,18 +494,6 @@
     },
     {
       "provider": "Meta",
-      "model": "Llama 3.1 405B",
-      "token_type": "input",
-      "price_per_1k": 0.0024
-    },
-    {
-      "provider": "Meta",
-      "model": "Llama 3.1 405B",
-      "token_type": "output",
-      "price_per_1k": 0.0024
-    },
-    {
-      "provider": "Meta",
       "model": "Llama 3.1 70B",
       "token_type": "input",
       "price_per_1k": 0.00072
@@ -750,18 +585,6 @@
     {
       "provider": "Meta",
       "model": "Llama 3.3 70B",
-      "token_type": "output",
-      "price_per_1k": 0.00072
-    },
-    {
-      "provider": "Meta",
-      "model": "Llama 3.3 70B Custom",
-      "token_type": "input",
-      "price_per_1k": 0.00072
-    },
-    {
-      "provider": "Meta",
-      "model": "Llama 3.3 70B Custom",
       "token_type": "output",
       "price_per_1k": 0.00072
     },
@@ -838,6 +661,18 @@
       "price_per_1k": 0.0006
     },
     {
+      "provider": "Minimax AI",
+      "model": "MiniMax M2.5",
+      "token_type": "input",
+      "price_per_1k": 0.000525
+    },
+    {
+      "provider": "Minimax AI",
+      "model": "MiniMax M2.5",
+      "token_type": "output",
+      "price_per_1k": 0.0006
+    },
+    {
       "provider": "Mistral",
       "model": "Magistral Small 1.2",
       "token_type": "input",
@@ -908,18 +743,6 @@
       "model": "Mistral Large",
       "token_type": "output",
       "price_per_1k": 0.012
-    },
-    {
-      "provider": "Mistral",
-      "model": "Mistral Large 2407",
-      "token_type": "input",
-      "price_per_1k": 0.002
-    },
-    {
-      "provider": "Mistral",
-      "model": "Mistral Large 2407",
-      "token_type": "output",
-      "price_per_1k": 0.006
     },
     {
       "provider": "Mistral",
@@ -1031,6 +854,18 @@
     },
     {
       "provider": "Nvidia",
+      "model": "NVIDIA Nemotron 3 Super 120B A12B",
+      "token_type": "input",
+      "price_per_1k": 0.0002625
+    },
+    {
+      "provider": "Nvidia",
+      "model": "NVIDIA Nemotron 3 Super 120B A12B",
+      "token_type": "output",
+      "price_per_1k": 0.000325
+    },
+    {
+      "provider": "Nvidia",
       "model": "NVIDIA Nemotron Nano 2",
       "token_type": "input",
       "price_per_1k": 6e-05
@@ -1103,18 +938,6 @@
     },
     {
       "provider": "Qwen",
-      "model": "Qwen3 235B A22B 2507",
-      "token_type": "input",
-      "price_per_1k": 0.00011
-    },
-    {
-      "provider": "Qwen",
-      "model": "Qwen3 235B A22B 2507",
-      "token_type": "output",
-      "price_per_1k": 0.00154
-    },
-    {
-      "provider": "Qwen",
       "model": "Qwen3 32B",
       "token_type": "input",
       "price_per_1k": 0.0002625
@@ -1136,18 +959,6 @@
       "model": "Qwen3 Coder 30B A3B",
       "token_type": "output",
       "price_per_1k": 0.00105
-    },
-    {
-      "provider": "Qwen",
-      "model": "Qwen3 Coder 480B A35B",
-      "token_type": "input",
-      "price_per_1k": 0.0007875
-    },
-    {
-      "provider": "Qwen",
-      "model": "Qwen3 Coder 480B A35B",
-      "token_type": "output",
-      "price_per_1k": 0.0009
     },
     {
       "provider": "Qwen",
@@ -1216,6 +1027,18 @@
       "price_per_1k": 0.006
     },
     {
+      "provider": "Writer",
+      "model": "Writer Palmyra Vision 7B",
+      "token_type": "input",
+      "price_per_1k": 0.0002625
+    },
+    {
+      "provider": "Writer",
+      "model": "Writer Palmyra Vision 7B",
+      "token_type": "output",
+      "price_per_1k": 0.0003
+    },
+    {
       "provider": "Z AI",
       "model": "GLM 4.7",
       "token_type": "input",
@@ -1238,6 +1061,18 @@
       "model": "GLM 4.7 Flash",
       "token_type": "output",
       "price_per_1k": 0.0007
+    },
+    {
+      "provider": "Z AI",
+      "model": "GLM 5",
+      "token_type": "input",
+      "price_per_1k": 0.001
+    },
+    {
+      "provider": "Z AI",
+      "model": "GLM 5",
+      "token_type": "output",
+      "price_per_1k": 0.0016
     }
   ]
 }
